@@ -1,0 +1,36 @@
+15
+**Análise do e-mail:**
+*   **Problemas de Usabilidade:** Dificuldade de uso em diferentes dispositivos (falta de responsividade/adaptabilidade).
+*   **Problemas de Segurança:** Incerteza sobre a proteção dos dados e vulnerabilidades do sistema.
+
+---
+
+**Resposta ao Cliente:**
+
+**Assunto:** Plano de Ação: Melhorias de Usabilidade e Segurança – [Nome do Aplicativo]
+
+Prezado(a) [Nome do Cliente],
+
+Agradeço seu contato e compreendo perfeitamente sua preocupação. A experiência do usuário e a segurança dos dados são pilares fundamentais para nós, e levamos seu relato com a máxima seriedade.
+
+Os testes não funcionais são essenciais, pois garantem que, além de realizar as tarefas propostas, o aplicativo seja intuitivo, adaptável e robusto contra ameaças. Para endereçar os pontos levantados, proponho o seguinte plano de ação imediato:
+
+**Plano de Ação:**
+
+1.  **Usabilidade (Foco em Adaptabilidade):**
+    *   **Testes de Compatibilidade:** Realizaremos testes em diversos tamanhos de tela, sistemas operacionais e navegadores para identificar e corrigir falhas de layout.
+    *   **Testes de Acessibilidade e Fluxo:** Avaliaremos a jornada do usuário para simplificar interações que estejam gerando atrito.
+
+2.  **Segurança (Foco em Proteção):**
+    *   **Análise de Vulnerabilidades:** Executaremos varreduras automatizadas e testes de penetração (pentest) para identificar possíveis brechas.
+    *   **Revisão de Autenticação:** Auditoria nos protocolos de login e criptografia de dados em trânsito e em repouso.
+
+**Próximos Passos:**
+Iniciaremos esta força-tarefa hoje. Até [Data], enviaremos um relatório detalhado com as correções aplicadas e os resultados dos novos testes.
+
+Estamos à disposição para uma reunião de alinhamento, caso deseje detalhar algum comportamento específico observado pelos usuários.
+
+Atenciosamente,
+
+[Seu Nome]
+Analista de Qualidade – [Nome da Empresa]

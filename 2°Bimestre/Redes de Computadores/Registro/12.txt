@@ -1,0 +1,25 @@
+12
+**Etapa 1**
+*   **Desenho:** A→B (SYN, Seq=1000) → B→A (SYN,ACK, Seq=5000, Ack=1001) → A→B (ACK, Seq=1001, Ack=5001).
+*   **Por que +1:** O SYN consome 1 número de sequência para garantir a confirmação do estabelecimento da conexão.
+*   **MSS efetivo:** A→B = 1380; B→A = 1460.
+*   **Campo Win:** Informa a quantidade de bytes que o receptor pode aceitar (janela de recepção).
+
+**Etapa 2**
+*   **Tabela:**
+    *   Recebe S1: ACK=2001
+    *   Recebe S2: ACK=2001
+    *   Recebe S3: ACK=2001
+*   **Por que parado:** O TCP é orientado a fluxo; se um segmento é perdido ou corrompido, o receptor não pode confirmar os subsequentes, pois a entrega deve ser sequencial.
+*   **Ação:** Fast Retransmit. Justificativa: É mais eficiente que esperar o timeout, pois detecta a perda pela chegada de segmentos fora de ordem (dupACKs), permitindo a recuperação imediata.
+
+**Etapa 3**
+*   **Sequência cwnd:** 1, 2, 4, 8.
+*   **Por que dobra:** Para explorar rapidamente a largura de banda disponível na rede até atingir o limite de congestionamento.
+*   **Por que reduzir:** Para aliviar a carga na rede e evitar o colapso por congestionamento.
+*   **Opinião IW10:** O Initial Window de 10 segmentos melhora a performance em conexões modernas, reduzindo o tempo de carregamento de páginas web.
+
+**Etapa 4**
+*   **ACK SYN+1:** O SYN é um sinalizador que ocupa um número de sequência lógico; o +1 confirma o recebimento desse sinal.
+*   **MSS A→B:** 1380, pois é o limite máximo de segmento anunciado pelo receptor (B) para essa direção.
+*   **Checksum inválido:** O receptor descarta o segmento silenciosamente e não envia ACK para ele, mantendo o ACK do último segmento recebido corretamente.

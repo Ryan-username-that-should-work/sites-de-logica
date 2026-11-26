@@ -1,0 +1,16 @@
+matdistancia = [[0, 524, 521, 882],
+                [524, 0, 434, 586],
+                [521, 434, 0, 429],
+                [882, 586, 429, 0]]
+vetcidades = ["Vitoria", "Belo Horizonte", "Rio de Janeiro", "São Paulo"]
+origem = 0
+destino = 0
+while origem == destino:
+    print('''\nOpções de escolha:
+    0 - Vitoria
+    1 - Belo Horizonte
+    2 - Rio de Janeiro
+    3 - São Paulo''')
+    origem = int(input("Qual é a origem? "))
+    destino = int(input("Qual é a destino? "))
+    print(f"Distancia entre {vetcidades[origem]} e {vetcidades[destino]} = {matdistancia[origem][destino]} km")

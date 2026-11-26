@@ -1,0 +1,20 @@
+9
+1.
+```
+letra = input("Letra: ").lower()
+if letra == 'a': print("Ana")
+elif letra == 'b': print("Beto")
+else: print("Outra")
+```
+
+2.
+O programa executa. Erro lógico: "Vassoura" não é fruta.
+
+3.
+Código:
+```
+dados = {'a': ('Abacaxi', 'Anta'), 'b': ('Banana', 'Baleia')}
+l = input("Letra: ").lower()
+print(dados.get(l, "Inválido"))
+```
+Uso de dicionários e estruturas de dados.

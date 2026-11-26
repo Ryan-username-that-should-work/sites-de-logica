@@ -1,0 +1,28 @@
+15
+**1. Análise de viabilidade**
+
+*   **Total Requerido:**
+    *   Devs: 15+10+5+20+8 = 58 (Disponível: 50) -> **Inviável**
+    *   Designers: 5+8+2+4+6 = 25 (Disponível: 20) -> **Inviável**
+    *   Gerentes: 3+2+1+4+2 = 12 (Disponível: 15) -> Viável
+    *   Orçamento: 200k+250k+100k+300k+150k = 1.000k (Disponível: 1.000k) -> Viável
+
+**2. Plano de alocação (Priorizando projetos de maior impacto/viabilidade)**
+
+Para maximizar a eficiência, priorizamos A, B, C e E (excluindo D, que consome recursos excessivos):
+
+| Projeto | Devs | Designers | Gerentes | Orçamento |
+| :--- | :--- | :--- | :--- | :--- |
+| A | 15 | 5 | 3 | $200.000 |
+| B | 10 | 8 | 2 | $250.000 |
+| C | 5 | 2 | 1 | $100.000 |
+| E | 8 | 6 | 2 | $150.000 |
+| **Total** | **38** | **21** | **8** | **$700.000** |
+
+*Nota: Designers excedem em 1 (21 > 20). Ajuste: Reduzir 1 designer do Projeto E.*
+
+**3. Justificativa**
+
+*   **Lógica:** `(Recursos_Necessários <= Recursos_Disponíveis) AND (Orçamento_Total <= 1.000.000)`.
+*   Como a soma total excede a capacidade de desenvolvedores e designers, a execução simultânea de todos os projetos é `False`.
+*   A alocação proposta (A, B, C, E) é `True` para todos os limites, garantindo a entrega de 4 projetos com alta eficiência, enquanto o Projeto D é postergado por exigir 40% dos desenvolvedores e 30% do orçamento total, o que inviabilizaria o portfólio.

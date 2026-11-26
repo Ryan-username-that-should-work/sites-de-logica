@@ -1,0 +1,4 @@
+14
+**Análise:** Indica um possível vazamento de dados (exfiltração) vindo de dentro. O tráfego parte de um IP interno (Marketing) para um servidor externo desconhecido com um volume incomum (3.5 GB), sugerindo transferência não autorizada.
+
+**Ação:** Bloquear a conexão entre o IP de origem (192.168.1.50) e o IP de destino (200.20.20.1) na porta 443, além de isolar a máquina do Marketing para investigação.

@@ -1,0 +1,6 @@
+15
+O HTTP (Hypertext Transfer Protocol) é o protocolo fundamental da web, operando na **Camada de Aplicação** do modelo OSI. Ele serve como a linguagem padrão para a transferência de dados entre clientes (como navegadores) e servidores.
+
+Sua arquitetura é baseada no modelo **cliente-servidor**: o cliente envia uma requisição (Request) e o servidor responde (Response). Esse processo é *stateless* (sem estado), o que significa que cada transação é independente. O protocolo é utilizado por qualquer aplicação que precise acessar recursos na web, como navegadores, APIs e dispositivos IoT.
+
+O funcionamento ocorre através de métodos (como GET para buscar dados e POST para enviar informações) e códigos de status (como 200 para sucesso ou 404 para erro), permitindo que a comunicação seja estruturada, organizada e compreensível entre diferentes sistemas na rede.

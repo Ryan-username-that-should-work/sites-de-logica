@@ -1,0 +1,6 @@
+14
+**Perguntas de consolidação:**
+
+1.  **Divergências e Maturidade:** A exposição de percepções divergentes rompe o *groupthink* ao trazer diferentes perspectivas sobre a mesma realidade. Isso força o time a negociar uma visão comum, aumentando a empatia, a transparência e a maturidade coletiva ao validar que o sucesso ou fracasso é uma responsabilidade compartilhada.
+
+2.  **Consequências da Ausência de Retrospectiva:** Sem o rito, os problemas se tornam sistêmicos: a dívida técnica acumula-se por falta de correção de processos, e o clima organizacional degrada-se devido ao acúmulo de frustrações não resolvidas. A retrospectiva transforma reclamações isoladas em planos de ação estruturados ao converter sentimentos subjetivos em itens de melhoria com responsáveis e prazos, garantindo que o aprendizado seja aplicado e não apenas discutido.

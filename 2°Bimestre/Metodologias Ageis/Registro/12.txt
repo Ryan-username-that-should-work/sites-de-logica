@@ -1,0 +1,29 @@
+12
+### Parte 1 e 2: Refinamento e Priorização
+
+| História de Usuário | Critério de Aceitação | Valor (1-5) | Esforço (1-5) | ROI | Ordem |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **Login:** Como usuário, quero login seguro para proteger meus dados. | Exige senha + código SMS. | 5 | 2 | 2.5 | 1º |
+| **Mobile:** Como vendedor, quero acessar via celular para consultar clientes na rua. | Responsivo em telas < 6". | 4 | 2 | 2.0 | 2º |
+| **KPIs:** Como gestor, quero ver 3 KPIs em cards para monitorar metas. | Atualiza a cada 5 min. | 3 | 2 | 1.5 | 3º |
+| **Gráfico:** Como gestor, quero gráfico em tempo real para ver tudo ao vivo. | Dados atualizados < 10s. | 3 | 4 | 0.75 | 4º |
+
+---
+
+### Parte 3: Pressão do Stakeholder
+
+**Resposta do PO:** "Entendo a urgência da apresentação para o diretor. No entanto, nosso time tem capacidade limitada nesta sprint. Priorizamos o Login e o Mobile (ROI 2.5 e 2.0) porque são vitais para a segurança e operação em campo. O Dashboard com KPIs (ROI 1.5) será entregue, mas o gráfico em tempo real (ROI 0.75) é complexo e exigiria sacrificar a qualidade do que já está em andamento. Proponho entregar o Dashboard com KPIs agora e priorizar o gráfico na próxima sprint."
+
+**Registro Individual:**
+*   **a) Promessa:** Login seguro, Acesso Mobile e Dashboard com 3 KPIs.
+*   **b) Adiamento:** Gráfico em tempo real.
+*   **c) Justificativa:** Baseada na métrica de ROI e na capacidade técnica do time, focando em entregar o que é crítico primeiro.
+*   **d) Estresse:** Senti pressão ao ouvir a ameaça de "pegar mal". Controlei respirando fundo e focando nos dados (ROI) em vez de reagir emocionalmente à cobrança.
+
+---
+
+### Perguntas de Consolidação
+
+1. **Dizer "não":** O PO não barra o cliente, ele **prioriza**. Ao usar métricas (ROI), a decisão deixa de ser pessoal e passa a ser estratégica, focada no sucesso do negócio.
+2. **Pressão:** A pressão máxima ocorre ao explicar o adiamento de uma funcionalidade pedida pelo diretor. Consegui justificar com base no valor de negócio, mantendo o foco na entrega de valor real.
+3. **Backlog:** Sim, o backlog é claro. Qualquer pessoa entende que o Login vem primeiro porque é crítico para a segurança (alto valor/baixo esforço), enquanto o gráfico em tempo real é deixado para depois por ser complexo e ter menor impacto imediato.

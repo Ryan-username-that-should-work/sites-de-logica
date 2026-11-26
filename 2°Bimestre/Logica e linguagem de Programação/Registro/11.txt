@@ -1,0 +1,6 @@
+11
+1. O teste de mesa torna o fluxo de dados visível e previsível, revelando a lógica por trás de cada troca, algo que a leitura estática do código não permite visualizar em tempo real.
+
+2. Sensação de progresso e controle. A decomposição de um problema complexo em etapas simples gera motivação, pois transforma uma tarefa abstrata em conquistas incrementais tangíveis.
+
+3. O algoritmo seria inviável, exigindo trilhões de operações. Conhecer limitações evita falhas de performance, gargalos críticos e permite a escolha de algoritmos adequados para grandes volumes de dados.

@@ -1,0 +1,17 @@
+10
+**Parte 1: Abordagem Rígida**
+
+*   **Resposta:** "Agradecemos a sugestão. Informamos que tal funcionalidade não consta no escopo contratado. Para incluí-la, será necessário um aditivo contratual, o que exigirá reavaliação de custos e prazos, podendo atrasar a entrega final."
+*   **Análise:** O cliente sente-se frustrado e ignorado. Cria-se um clima de adversários, onde o contrato é uma barreira. O estresse é alto, pois a burocracia trava a inovação.
+
+**Parte 2: Abordagem Ágil**
+
+*   **Resposta:** "Excelente ideia! Ela agrega muito valor. Como estamos focados em X e Y, podemos trocar a funcionalidade de 'histórico' por esta de 'rastreamento' para manter o prazo e custo originais. O que acha?"
+*   **Análise:** O cliente sente-se ouvido e valorizado. Cria-se uma parceria. O estresse diminui, pois a equipe resolve o problema em conjunto com o cliente.
+
+**Perguntas de Consolidação**
+
+1.  **Diferença:** A abordagem 1 foca em proteger o documento; a 2 foca em maximizar o valor entregue ao negócio.
+2.  **Comunicação:** A colaboração transforma o "não" burocrático em uma negociação de prioridades, reduzindo a defensividade.
+3.  **Tolerância:** Sim, exige flexibilidade. Equipes rígidas têm dificuldade porque veem mudanças como ameaças ao cronograma, não como oportunidades de melhoria.
+4.  **Objetivo:** O objetivo é entregar valor. Ciclos curtos permitem validar o que realmente importa, tornando o plano um guia adaptável e não uma sentença imutável.

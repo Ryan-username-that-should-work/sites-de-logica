@@ -1,0 +1,26 @@
+13
+```python
+# f1: exibe tarefas
+# coisa: conta tarefas
+# calc: retorna a primeira tarefa
+
+def exibir_tarefas(lista_tarefas):
+    for tarefa in lista_tarefas:
+        print(tarefa)
+
+def contar_tarefas(lista_tarefas):
+    return len(lista_tarefas)
+
+def obter_primeira_tarefa(lista_tarefas):
+    return lista_tarefas[0] if lista_tarefas else "vazio"
+
+tarefas = ["estudar", "treinar", "entregar trabalho"]
+
+print("Lista:")
+exibir_tarefas(tarefas)
+print("Qtd:", contar_tarefas(tarefas))
+print("Primeira:", obter_primeira_tarefa(tarefas))
+```
+
+**Relato:**
+Os novos nomes são melhores pois descrevem a intenção e a ação da função, eliminando ambiguidades. Utilizei o padrão *snake_case* com a estrutura verbo + substantivo, seguindo convenções da comunidade Python. Essa clareza reduz a carga cognitiva, permitindo que qualquer desenvolvedor entenda o propósito do código sem precisar analisar sua lógica interna. A manutenção torna-se mais rápida, pois as alterações são localizadas e o impacto é previsível. A coesão aumenta ao garantir que cada função tenha uma única responsabilidade bem definida. Funções sem retorno (procedimentos) são ideais para efeitos colaterais como exibição, enquanto funções com retorno permitem o processamento de dados e a reutilização de resultados em outras partes do sistema. Essa modularização organiza o fluxo, tornando o programa principal limpo e legível. A separação entre lógica de processamento e interface de saída facilita testes unitários e futuras expansões do sistema, garantindo um código profissional e sustentável.

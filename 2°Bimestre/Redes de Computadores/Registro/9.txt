@@ -1,0 +1,8 @@
+9
+Causa 1: Curvatura excessiva (macrocurvatura).
+Causa 2: Conectores sujos ou danificados.
+
+Solução 1: Inspecionar o trajeto da fibra e corrigir o raio de curvatura.
+Solução 2: Limpeza técnica dos conectores com insumos apropriados.
+
+Instrumento principal: OTDR.

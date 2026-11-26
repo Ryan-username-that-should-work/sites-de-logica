@@ -1,0 +1,22 @@
+11
+**Equipe:**
+*   **DEV:** 6h/dia
+*   **QA:** 6h/dia
+*   **PO:** 2h/dia (foco em refinamento e priorização)
+*   **Capacidade Total (Sprint de 5 dias):** (6+6+2) * 5 = **70 horas**.
+
+**Sprint Backlog (Estimativa via Planning Poker):**
+
+| História de Usuário | Esforço (Horas) | Responsável |
+| :--- | :--- | :--- |
+| 1. Login com OAuth (Google) | 16h | DEV + QA |
+| 2. Cadastro de perfil do usuário | 12h | DEV + QA |
+| 3. Listagem de produtos | 10h | DEV + QA |
+| 4. Carrinho de compras | 20h | DEV + QA |
+| 5. Validação de cupom | 8h | DEV + QA |
+| **Total** | **66h** | (Margem de 4h para imprevistos) |
+
+**Simulação Planning Poker:**
+*   **História 4 (Carrinho):** DEV vota 5, QA vota 8. Discussão: complexidade na persistência de dados. Acordo: **8 (20h)**.
+*   **História 5 (Cupom):** Todos votam 3. Acordo: **3 (8h)**.
+*   **Resultado:** Backlog aprovado com 66h, respeitando a capacidade de 70h.

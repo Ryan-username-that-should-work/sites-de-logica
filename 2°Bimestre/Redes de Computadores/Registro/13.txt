@@ -1,0 +1,6 @@
+13
+Carlos, trata-se de um ataque de **DDoS (Negação de Serviço Distribuído)**.
+
+O ataque utiliza uma **botnet** — uma rede de milhares de dispositivos infectados e controlados remotamente — que enviam solicitações simultâneas ao nosso servidor, sobrecarregando-o até que ele pare de responder.
+
+Para a diretoria: imagine uma rodovia com capacidade para 100 carros. De repente, milhares de pessoas decidem entrar na via ao mesmo tempo, criando um engarrafamento total. Os clientes legítimos não conseguem passar porque a via está bloqueada por esse tráfego artificial. Não é um vírus roubando dados, é um bloqueio de acesso por excesso de carga.

@@ -1,0 +1,6 @@
+14
+1. Separação de responsabilidades (lógica vs. interface). Vantagens: organização, facilidade de manutenção, reutilização de código e trabalho colaborativo simultâneo.
+
+2. `enumerate` retorna o índice e o valor de cada item simultaneamente. Foi útil para exibir uma numeração amigável ao usuário enquanto percorremos a lista.
+
+3. Tratamos subtraindo 1 do índice informado pelo usuário (`indice = int(input()) - 1`). É importante porque usuários contam a partir de 1, enquanto listas Python começam em 0; essa conversão evita erros de lógica e melhora a usabilidade.

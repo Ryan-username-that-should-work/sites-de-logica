@@ -1,0 +1,8 @@
+8
+1. Inventário da Caixa de Ferramentas (Equipamentos) Smartphones e Notebooks: Chave de grifo (Wi-Fi). Fones de ouvido e Caixas de som: Jogo de chaves Allen (Bluetooth). Controle da TV e Smartwatch: Chave de grifo (Wi-Fi) / Chave Allen (Bluetooth). Cartões de aproximação ou Celular (Pagamento): Chave de fenda de precisão (NFC).
+
+2. Ajustando a Chave de Grifo (Wi-Fi) O problema: O sinal é fraco nos quartos do fundo (o "encanamento" da internet sofre com as paredes). A solução: Propondo mover o roteador para a sala de estar (ponto central da casa) ou instalar um sistema Wi-Fi Mesh para garantir que o sinal chegue com pressão total em todos os cômodos.
+
+3. Substituindo por Chave Allen (Bluetooth) Melhoria de conveniência: Substituir o mouse e teclado com fio do computador de mesa por modelos Bluetooth. Isso limpa a bancada de trabalho ("bancada da oficina") e permite controlar o PC à distância com mais conforto.
+
+4. Precisão Técnica com NFC (Automação) Tarefa automatizada: Instalar uma Tag NFC na mesa de cabeceira ou na porta de entrada. Ação: Ao encostar o celular na tag ao chegar em casa, o aparelho ativa automaticamente o Wi-Fi, desativa os dados móveis e coloca o volume da campainha no máximo.

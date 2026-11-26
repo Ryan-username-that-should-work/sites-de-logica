@@ -1,0 +1,13 @@
+10
+**Cálculo FCS:**
+Dados: "Este é o meu primeiro pacote!" (29 caracteres).
+MACs: 12 caracteres cada (12+12 = 24).
+Total FCS: 29 + 24 = 53.
+
+**Reflexão final:**
+
+1. **Endereçamento:** São essenciais para o encaminhamento correto na camada de enlace. Se o MAC de destino estiver errado, o quadro será entregue a outro dispositivo ou descartado, impedindo a comunicação com o servidor correto.
+
+2. **Integridade:** Não, o FCS não bateu. O switch ou computador detecta a inconsistência e descarta o quadro imediatamente, pois ele é considerado corrompido.
+
+3. **MTU e Dados:** O tamanho máximo evita que um único quadro monopolize o meio de transmissão por muito tempo e previne erros de buffer. Arquivos maiores que o MTU devem ser fragmentados em múltiplos quadros menores para serem transmitidos.

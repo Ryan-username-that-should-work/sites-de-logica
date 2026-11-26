@@ -1,0 +1,15 @@
+11
+Para o cálculo VLSM, priorizamos do maior para o menor departamento (considerando a imagem de referência: Adm 100, Eng 50, Mkt 25, TI 10).
+
+| Departamento | Hosts | Máscara (CIDR) | Rede | Faixa de IPs | Broadcast |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Administração** | 100 | /25 | 192.168.10.0 | .1 - .126 | 192.168.10.127 |
+| **Engenharia** | 50 | /26 | 192.168.10.128 | .129 - .190 | 192.168.10.191 |
+| **Marketing** | 25 | /27 | 192.168.10.192 | .193 - .222 | 192.168.10.223 |
+| **TI** | 10 | /28 | 192.168.10.224 | .225 - .238 | 192.168.10.239 |
+
+**Cálculos:**
+*   **Adm (100):** 2^7=128 (máscara /25).
+*   **Eng (50):** 2^6=64 (máscara /26).
+*   **Mkt (25):** 2^5=32 (máscara /27).
+*   **TI (10):** 2^4=16 (máscara /28).

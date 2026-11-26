@@ -1,0 +1,6 @@
+10
+1. O rastreio revelou o custo computacional real. O teste de mesa torna o fluxo de execução tangível, transformando abstração teórica em lógica sequencial clara.
+
+2. Sensação de eficiência. Conecta-se diretamente à escalabilidade: a escolha correta economiza recursos e tempo, sendo vital para sistemas de alto desempenho.
+
+3. O(n²) exigiria ~500 bilhões de comparações (n²/2), tornando o sistema inviável. Conhecer a complexidade evita gargalos, travamentos e desperdício de infraestrutura.

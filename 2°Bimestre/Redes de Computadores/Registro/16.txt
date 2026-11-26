@@ -1,0 +1,17 @@
+16
+**Relatório: Marcos Regulatórios e Frameworks na Proteção de Dados**
+
+**Introdução**
+A proteção de dados tornou-se um pilar estratégico para organizações. Este relatório sintetiza o papel da LGPD, GDPR e NIST na governança e segurança da informação.
+
+**1. GDPR (General Data Protection Regulation)**
+Regulamento europeu que estabeleceu o padrão global de privacidade. Foca nos direitos dos titulares, transparência no tratamento e severas sanções para organizações que falham na proteção de dados pessoais de cidadãos da UE.
+
+**2. LGPD (Lei Geral de Proteção de Dados)**
+Legislação brasileira inspirada na GDPR. Define regras para coleta, armazenamento e compartilhamento de dados pessoais, exigindo que empresas nomeiem um encarregado (DPO) e garantam a segurança e o consentimento do titular.
+
+**3. NIST (National Institute of Standards and Technology)**
+Diferente das leis anteriores, o NIST não é uma norma jurídica, mas um framework técnico. Ele fornece diretrizes práticas (identificar, proteger, detectar, responder e recuperar) para que empresas implementem controles de cibersegurança eficazes.
+
+**Conclusão**
+Enquanto GDPR e LGPD definem o "o quê" (conformidade legal e direitos), o NIST fornece o "como" (práticas técnicas de segurança). A integração desses três elementos é essencial para uma estratégia robusta de proteção de dados e mitigação de riscos.

@@ -1,0 +1,18 @@
+13
+### Relatório de Diagnóstico de Fluxo
+
+#### **Cenário 1: O gargalo invisível**
+*   **Problema:** Acúmulo excessivo de tarefas na etapa de *Code Review* (gargalo).
+*   **Risco:** Aumento drástico do *Lead Time*, desmotivação da equipe e risco de não entrega ao final da Sprint.
+*   **Violação:** Falta de *WIP Limit* (limite de trabalho em progresso) na etapa de revisão.
+*   **Recomendação:** Implementar *WIP Limit* rigoroso para *Code Review* e incentivar que desenvolvedores parem de iniciar novas tarefas para ajudar a limpar a fila de revisão.
+*   **Responsável:** Time e Scrum Master.
+
+---
+
+#### **Cenário 2: A ilusão de produtividade**
+*   **Problema:** Excesso de multitarefa (*context switching*) e falta de foco na conclusão de itens.
+*   **Risco:** Queda severa na qualidade, aumento de bugs e sensação de "trabalho infinito" sem entregas de valor (baixa vazão).
+*   **Violação:** Falta de foco em "parar de começar e começar a terminar" (*Stop starting, start finishing*).
+*   **Recomendação:** Reduzir drasticamente o *WIP Limit* total da equipe para forçar a conclusão das tarefas em andamento antes de puxar novas.
+*   **Responsável:** Scrum Master e Time.

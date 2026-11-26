@@ -1,0 +1,12 @@
+class regestudante:
+    nome: str = " "
+    n1: float = 0
+    n2: float = 0
+    media: float = 0
+    
+est = regestudante()
+est.nome = input("Nome: ")
+est.n1 = float(input("Nota 1: "))
+est.n2 = float(input("Nota 2: "))
+est.media = (est.n1 + est.n2) / 2
+print(f"{est.nome} tem media = {round(est.media, 1)}")
