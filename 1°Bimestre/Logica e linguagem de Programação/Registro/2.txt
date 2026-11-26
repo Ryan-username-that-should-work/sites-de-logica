@@ -1,0 +1,68 @@
+2
+🧾 Regras do Sistema
+
+    🔹 5% de desconto para compras acima de R$ 100
+
+    🔹 10% de desconto para compras acima de R$ 500
+
+    🔹 Frete fixo de R$ 15 para compras abaixo de R$ 200
+
+📊 Fluxograma (Descrição Passo a Passo)
+
+INÍCIO
+   ↓
+Ler valor_total
+   ↓
+subtotal ← valor_total
+   ↓
+Se valor_total > 500?
+   ├─ Sim → desconto ← valor_total * 0,10
+   └─ Não →
+           Se valor_total > 100?
+              ├─ Sim → desconto ← valor_total * 0,05
+              └─ Não → desconto ← 0
+   ↓
+Se valor_total < 200?
+   ├─ Sim → frete ← 15
+   └─ Não → frete ← 0
+   ↓
+total_final ← subtotal - desconto + frete
+   ↓
+Mostrar:
+   subtotal
+   desconto
+   frete
+   total_final
+   ↓
+FIM
+
+💻 Algoritmo (Pseudocódigo)
+
+Início
+
+Leia valor_total
+
+subtotal ← valor_total
+
+Se valor_total > 500 então
+    desconto ← valor_total * 0.10
+Senão se valor_total > 100 então
+    desconto ← valor_total * 0.05
+Senão
+    desconto ← 0
+FimSe
+
+Se valor_total < 200 então
+    frete ← 15
+Senão
+    frete ← 0
+FimSe
+
+total_final ← subtotal - desconto + frete
+
+Escreva "Subtotal: R$", subtotal
+Escreva "Desconto: R$", desconto
+Escreva "Frete: R$", frete
+Escreva "Total Final: R$", total_final
+
+Fim

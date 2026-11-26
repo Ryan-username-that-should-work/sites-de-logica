@@ -1,0 +1,40 @@
+7
+Lógica de Decisão
+
+    Condição: A idade é maior ou igual a 18 (idade >= 18).
+
+    Se verdadeira: O sistema autoriza a venda e exibe "Venda liberada".
+
+    Se falsa: O sistema bloqueia a venda e exibe "Venda negada: idade insuficiente".
+
+Pseudocódigo (Visualg)
+ code Visualg
+
+algoritmo "VerificacaoDeIdadeEcommerce"
+var
+   idade: inteiro
+
+inicio
+   escreva("Digite a idade do cliente: ")
+   leia(idade)
+
+   se (idade >= 18) entao
+      escreval("Venda liberada.")
+   senao
+      escreval("Venda negada: idade insuficiente.")
+   fimse
+fimalgoritmo
+
+Análise dos Cenários
+
+    Cenário (Idade = 43):
+
+        A condição 43 >= 18 é verdadeira.
+
+        Resultado: O sistema imprime "Venda liberada".
+
+    Cenário (Idade = 10):
+
+        A condição 10 >= 18 é falsa.
+
+        Resultado: O sistema imprime "Venda negada: idade insuficiente".

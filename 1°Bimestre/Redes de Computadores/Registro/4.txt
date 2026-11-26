@@ -1,0 +1,5 @@
+4
+Conexão 	Meio Sugerido 	Tipo de Sinal 	Guiado / Não Guiado 	Justificativa
+SP-RJ (400km) 	Fibra Óptica 	Digital (Luz) 	Guiado 	Alta velocidade e baixa latência para longas distâncias sem sofrer interferências externas.
+Escritório 	Cabo UTP (Cat6) 	Elétrico 	Guiado 	Garante estabilidade total para as máquinas fixas e segurança física dos dados locais.
+Backup 	Link Satélite 	Ondas de Rádio 	Não Guiado 	Garante a continuidade da operação mesmo se houver rompimento físico dos cabos terrestres.

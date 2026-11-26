@@ -1,0 +1,97 @@
+3
+1. Planejamento Lógico
+ Classificação por idade
+Idade 	Classificação 	Permissão
+0 – 12 	Criança 	Entrada gratuita em cinemas
+13 – 17 	Adolescente 	Meia entrada garantida
+18 – 64 	Adulto 	Pode dirigir e votar
+65+ 	Idoso 	Prioridade em filas
+2. Estrutura Lógica (SE...SENÃO)
+
+Precisaremos de estrutura condicional encadeada:
+
+SE idade <= 12
+SENÃO SE idade <= 17
+SENÃO SE idade <= 64
+SENÃO
+
+3. Fluxograma (Representação Textual)
+
+Início
+   ↓
+Ler idade
+   ↓
+Idade <= 12?
+   ├─ Sim → Criança → Entrada gratuita
+   └─ Não ↓
+       Idade <= 17?
+          ├─ Sim → Adolescente → Meia entrada
+          └─ Não ↓
+              Idade <= 64?
+                 ├─ Sim → Adulto → Pode dirigir e votar
+                 └─ Não → Idoso → Prioridade em filas
+   ↓
+Fim
+
+4. Pseudocódigo Completo
+
+INÍCIO
+
+   ESCREVA "Digite a idade: "
+   LEIA idade
+
+   SE idade >= 0 ENTÃO
+
+       SE idade <= 12 ENTÃO
+           ESCREVA "Classificação: Criança"
+           ESCREVA "Permissão: Entrada gratuita em cinemas"
+
+       SENÃO SE idade <= 17 ENTÃO
+           ESCREVA "Classificação: Adolescente"
+           ESCREVA "Permissão: Meia entrada garantida"
+
+       SENÃO SE idade <= 64 ENTÃO
+           ESCREVA "Classificação: Adulto"
+           ESCREVA "Permissão: Pode dirigir e votar"
+
+       SENÃO
+           ESCREVA "Classificação: Idoso"
+           ESCREVA "Permissão: Prioridade em filas"
+
+       FIMSE
+
+   SENÃO
+       ESCREVA "Idade inválida!"
+
+   FIMSE
+
+FIM
+
+5. Teste Mental
+ Idade = 8
+
+    8 ≤ 12 → Criança
+
+    Permissão: Entrada gratuita
+
+ Idade = 15
+
+    15 > 12
+
+    15 ≤ 17 → Adolescente
+
+    Permissão: Meia entrada
+
+ Idade = 25
+
+    25 > 17
+
+    25 ≤ 64 → Adulto
+
+    Permissão: Pode dirigir e votar
+
+ Idade = 70
+
+    70 > 64 → Idoso
+
+    Permissão: Prioridade em filas

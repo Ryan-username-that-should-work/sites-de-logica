@@ -1,0 +1,25 @@
+5
+Relatório Técnico: Projeto de Infraestrutura de Rede – Indústria
+
+1. Introdução e Análise do Cenário
+
+O ambiente industrial apresenta desafios severos devido à presença de maquinário pesado e motores elétricos, que geram altos níveis de interferência eletromagnética (EMI). Para garantir a integridade dos dados na área de produção e a estabilidade administrativa, o projeto foca em alta proteção contra ruídos e escalabilidade.
+
+2. Especificação do Cabeamento
+
+Setor 	Tipo de Cabo 	Categoria 	Justificativa
+Área de Produção 	STP (Blindado) 	CAT6A 	A blindagem (STP) é obrigatória para evitar interferência eletromagnética dos motores. A CAT6A suporta 10Gbps, garantindo vida útil para os próximos 10 anos.
+Laboratório de Qualidade 	STP (Blindado) 	CAT6 	Protege contra EMI e oferece largura de banda superior para transferência de arquivos pesados de análise.
+Escritórios/Admin 	UTP 	CAT6 	Como estão longe do maquinário pesado, o cabo UTP (mais barato) atende perfeitamente à demanda, mantendo o custo do projeto sob controle.
+
+3. Justificativa Técnica e Escalabilidade
+
+    Blindagem (STP): Essencial na área fabril. Sem ela, a latência e a perda de pacotes seriam constantes devido aos campos eletromagnéticos.
+
+    Categoria (CAT6/6A): Optamos por CAT6 e CAT6A para garantir o tráfego de dados em alta velocidade (Gigabit e 10 Gigabit). Isso assegura que a rede não precisará de substituição total caso a empresa adquira novas tecnologias de automação nos próximos anos.
+
+    Escalabilidade: O projeto prevê a instalação de calhas e eletrodutos superdimensionados em 20%, permitindo a passagem de novos cabos sem necessidade de obra civil estrutural no futuro.
+
+4. Conclusão
+
+Este projeto prioriza a robustez onde há interferência e a viabilidade econômica onde o ambiente é controlado. Esta estratégia maximiza o retorno sobre o investimento (ROI) da indústria, garantindo uma rede estável, segura e pronta para a Indústria 4.0.

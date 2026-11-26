@@ -1,0 +1,36 @@
+4
+Problema Proposto
+
+Crie um algoritmo que receba a nota de um aluno e a frequência escolar. O aluno é aprovado se a nota for maior ou igual a 7 e a frequência for maior ou igual a 75%. Caso contrário, ele é reprovado.
+
+1. Esboço da Lógica (Papel)
+
+    Entrada: nota, frequencia
+
+    Condição: (nota >= 7) E (frequencia >= 75)
+
+    Se for Verdadeiro: Imprimir "Aprovado".
+
+    Se for Falso: Imprimir "Reprovado".
+
+2. Implementação em Python
+
+code Python
+downloadcontent_copy
+expand_less
+
+# Entrada de dados
+nota = float(input("Digite a nota do aluno (0 a 10): "))
+frequencia = float(input("Digite a frequência do aluno (em %): "))
+
+# Processamento com operadores relacionais e lógicos
+if nota >= 7 and frequencia >= 75:
+    print("Resultado: Aprovado")
+else:
+    print("Resultado: Reprovado")
+
+Explicação dos Operadores Utilizados:
+
+    >= (Maior ou igual): Verifica se o valor atende ao requisito mínimo.
+
+    and (Operador lógico): Garante que ambas as condições (nota E frequência) sejam verdadeiras para a aprovação.

@@ -1,0 +1,10 @@
+7
+Modulação adapta sinais digitais ou analógicos para uma onda portadora, permitindo a transmissão eficiente em longas distâncias.
+AM: Varia a amplitude do sinal; usado em rádios de ondas médias.
+FM: Varia a frequência do sinal; usado em transmissões de áudio de alta fidelidade.
+PM: Varia a fase do sinal; usado em comunicações digitais via Wi-Fi.
+Multiplexação otimiza a largura de banda ao permitir que múltiplos fluxos de dados compartilhem o mesmo meio físico simultaneamente.
+FDM: Divide o meio por frequências; exemplo: canais de TV a cabo.
+TDM: Divide o meio por tempo; exemplo: telefonia digital clássica.
+WDM: Divide o meio por comprimentos de onda ópticos; exemplo: redes de fibra óptica de alta capacidade.
+Risco e mitigação: Ruídos e interferências podem corromper dados; reduzimos utilizando blindagem (STP) e protocolos de correção de erros.

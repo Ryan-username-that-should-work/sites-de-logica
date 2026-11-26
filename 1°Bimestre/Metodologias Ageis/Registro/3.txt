@@ -1,0 +1,7 @@
+3
+línica dos Princípios - Diagnóstico da Startup Caótica
+ 
+Princípios Violados (Manifesto Ágil) 	Consequências no Processo/Cliente 	Ações de Melhoria
+1. Entregas Frequentes (Princípio 1): "Nossa maior prioridade é satisfazer o cliente através da entrega contínua e adiantada de software com valor agregado." 	Atrasos de 6 meses geram desconfiança, insatisfação do cliente e acúmulo de riscos técnicos. O cliente só vê valor após muito tempo. 	Adotar Sprints curtas (2 a 4 semanas) com entregas funcionais ao final de cada ciclo para feedback rápido do cliente.
+2. Sustentabilidade/Ritmo (Princípio 8): "Os processos ágeis promovem um ambiente sustentável. Os patrocinadores, desenvolvedores e usuários devem ser capazes de manter um ritmo constante, indefinidamente." 	Horas extras diárias geram burnout (esgotamento) da equipe, redução da qualidade do código e baixa produtividade a longo prazo. 	Implementar Limites de Trabalho em Progresso (WIP) e planejar a capacidade da equipe, eliminando horas extras e focando em um ritmo saudável.
+3. Excelência Técnica (Princípio 9): "A contínua atenção à excelência técnica e ao bom design aumenta a agilidade." 	Código desorganizado gera débitos técnicos, tornando manutenção difícil e aumentando o tempo para novas funcionalidades. 	Instituir tempo para Refatoração de Código e Code Review (revisão de código) em todas as tarefas.

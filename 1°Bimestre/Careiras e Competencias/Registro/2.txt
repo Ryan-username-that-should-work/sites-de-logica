@@ -1,0 +1,32 @@
+2
+1. Solo (Onde o profissional está inserido - Contexto/Mercado)
+
+    Empresas de TI, departamentos de TI corporativos, empresas de serviços de nuvem, mercado de manutenção de hardware/software, ambiente de trabalho remoto e presencial.
+
+2. Raízes (O que sustenta o profissional - Valores, Educação, Base)
+ 
+
+    Formação técnica (Técnico em Informática/Redes).
+    Valores: Curiosidade técnica, ética, paciência, lógica, proatividade e desejo de aprendizado contínuo (lifelong learning).
+    Base técnica: Conhecimento de inglês (técnico) e lógica de programação.
+
+3. Tronco (Competências Centrais - Saber fazer)
+
+    Suporte Técnico (Helpdesk/Field Service): Diagnóstico e reparo de hardware e software.
+    Redes: Configuração de redes locais (LAN), roteadores, switches e firewall.
+    Sistemas Operacionais: Administração de Windows Server e Linux
+    Virtualização e Nuvem: Noções de ambientes virtuais (VMware, VirtualBox) e cloud (AWS/Azure).
+
+4. Galhos (Competências Transversais - Habilidades Sociais/Soft Skills)
+
+    Comunicação clara: Explicar termos técnicos para usuários leigos.
+    Trabalho em equipe: Colaboração com outros técnicos.
+    Resolução de problemas: Capacidade de analise sob pressão.
+    Gestão de tempo: Priorização de chamados e tarefas.
+
+5. Frutos (Resultados/Entregas - O que o mercado vê)
+
+    Sistemas operacionais estáveis e funcionais.
+    Redes de computadores rápidas e seguras.
+    Solução rápida de problemas (baixo tempo de inatividade/downtime).
+    Usuários satisfeitos com o suporte técnico.

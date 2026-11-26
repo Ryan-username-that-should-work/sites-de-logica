@@ -1,0 +1,51 @@
+6
+Para:pm.juliana@empresa.com
+De: Squad-A
+Assunto: RE: Refinar Requisitos — Módulo de relatórios
+
+Olá, Juliana,
+
+Bloco 1: Agradecimento e síntese
+Obrigado pelo contato. Entendemos que a diretoria necessita de um módulo para visualização de relatórios de vendas mensais, com funcionalidade de exportação, visando agilizar a tomada de decisão.
+
+Bloco 2: Perguntas de esclarecimento (SMART)
+Para garantir que entregaremos algo que atenda exatamente às necessidades da diretoria, precisamos definir melhor alguns pontos:
+
+    Specific (Específico): Quais indicadores específicos de vendas (valor total, volume de unidades, por região) devem compor o relatório?
+
+    Measurable (Mensurável): O que define um tempo "rápido" de geração? (ex: menos de 5 segundos para carregar o histórico de 1 ano).
+
+    Achievable (Alcançável): Qual é o formato de exportação prioritário (PDF, Excel/CSV)?
+
+    Relevant (Relevante): Existe um modelo de layout ou exemplo de referência de "relatório bonito" que a diretoria utiliza atualmente?
+
+    Time-bound (Temporal): Qual é a data exata de entrega para este relatório?
+
+Bloco 3: Proposta de requisito reescrito (SMART) + Critérios de Aceite
+
+    Requisito Proposto: "Até o dia 20/03, o sistema deve permitir que o usuário gere um relatório de vendas consolidado por mês, com filtros por categoria, gerando um arquivo CSV em menos de 5 segundos."
+
+    Critérios de Aceite:
+
+        O relatório exibe o valor total de vendas por mês selecionado.
+
+        O sistema permite exportação em formato CSV.
+
+        O tempo de carregamento dos dados não ultrapassa 5 segundos.
+
+        A interface segue a identidade visual da empresa.
+
+Bloco 4: Riscos/dependências e próximos passos
+
+    Risco: A falta de acesso à base de dados histórica pode atrasar o desenvolvimento.
+
+    Próximos passos: Aguardamos seu retorno sobre as perguntas de esclarecimento para iniciarmos o protótipo.
+
+Anexo: Antes vs. Depois
+
+Requisito Original 	Requisito SMART
+Relatório de vendas bonito e rápido. 	Gerar relatório de vendas consolidado por mês, em formato CSV, em até 5 segundos.
+Exportar dados. 	Exportar os dados filtrados em formato CSV.
+
+Atenciosamente,
+Squad-A

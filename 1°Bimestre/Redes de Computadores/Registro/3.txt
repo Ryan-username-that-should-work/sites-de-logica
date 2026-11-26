@@ -1,0 +1,6 @@
+3
+1º: não passar o token em quanto a mensagem não voltou.
+
+2º: Numerar as estações.
+
+3º: Não ter mais de 1 token.

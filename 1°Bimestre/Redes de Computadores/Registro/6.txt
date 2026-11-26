@@ -1,0 +1,28 @@
+6
+Relatório de Diagnóstico de Rede (Equipe Dev/Redes)
+
+1. Análise por Camadas (Modelo OSI)
+
+    Camada 3 (Rede): Suspeita. A migração dos pontos Wi-Fi pode ter gerado problemas de roteamento interno ou fragmentação de pacotes IP. WebRTC é sensível a mudanças de caminho na rede.
+
+    Camada 4 (Transporte):Suspeita principal. O novo firewall provavelmente está inspecionando ou bloqueando pacotes UDP (protocolo padrão do WebRTC). Como HTTPS (TCP) e SFTP (TCP) funcionam, o firewall pode estar tratando o tráfego UDP de forma restritiva ou com rate limiting.
+
+    Camada 7 (Aplicação): O protocolo WebRTC (SRTP/ICE/STUN/TURN) está falhando em estabelecer fluxos estáveis devido a restrições impostas abaixo dele.
+
+2. Testes e Medições por Camada
+
+    Camada 3 (Rede): Realizar traceroute para verificar se há perda de pacotes ou latência elevada entre os clientes e o servidor de mídia.
+
+    Camada 4 (Transporte): Testar a conectividade UDP entre os pontos de acesso e o servidor WebRTC (iperf -u). Verificar logs de descarte (drop) de pacotes UDP no novo firewall.
+
+    Camada 7 (Aplicação): Monitorar o console do navegador (DevTools) para verificar erros de negociação ICE ou falhas nos servidores STUN/TURN causadas pela nova política de segurança.
+
+3. Mitigações e Correção Definitiva
+
+Camada 	Ajuste Rápido (Mitigação) 	Correção Definitiva
+Camada 4 	Criar regra de exceção no Firewall permitindo tráfego UDP bidirecional para o servidor WebRTC. 	Ajustar a inspeção de pacotes (DPI) do firewall para não realizar Deep Packet Inspection em tráfego de tempo real (WebRTC).
+Camada 3 	Reverter a configuração dos novos pontos de acesso Wi-Fi para o padrão anterior. 	Realizar site survey e otimizar os canais de frequência dos APs para evitar interferências e instabilidade de sinal.
+
+Conclusão
+
+O sintoma aponta para um conflito no Firewall relacionado ao tráfego UDP, essencial para a comunicação WebRTC. A migração do Wi-Fi pode ter agravado a latência, mas o bloqueio ou filtragem inadequada de portas UDP no novo firewall é a causa mais provável dos cortes de áudio e congelamentos de vídeo.

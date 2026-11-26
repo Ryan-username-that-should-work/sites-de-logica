@@ -1,0 +1,49 @@
+6
+### **Atividade: Simulador de Desconto por Idade**
+
+#### **1. Esboço da Lógica (Rascunho)**
+*   **Objetivo:** Verificar se o cliente tem direito a 50% de desconto.
+*   **Regra:** Clientes com idade igual ou superior a 60 anos possuem direito ao desconto.
+*   **Entrada:** Idade do cliente.
+*   **Processamento:** Comparar se `idade >= 60`.
+*   **Saída:** Exibir se o desconto foi concedido ou não.
+
+#### **2. Pseudocódigo (Visualg)**
+```visualg
+algoritmo "SimuladorDesconto"
+var
+   idade: inteiro
+
+inicio
+   escreva("Digite a idade do cliente: ")
+   leia(idade)
+
+   // Uso do operador relacional >=
+   se (idade >= 60) entao
+      escreval("Desconto de 50% concedido.")
+   senao
+      escreval("Cliente não elegível ao desconto.")
+   fimse
+fimalgoritmo
+```
+
+#### **3. Implementação em Python (Ambiente de desenvolvimento)**
+```python
+# Entrada de dados
+idade = int(input("Digite a idade do cliente: "))
+
+# Estrutura de decisão com operador relacional
+if idade >= 60:
+    print("Desconto de 50% concedido.")
+else:
+    print("Cliente não elegível ao desconto.")
+```
+
+---
+
+### **Relatório de Respostas para o AVA**
+
+*   **Identificação do problema:** Determinar a elegibilidade para um desconto de 50% baseado na idade.
+*   **Operador relacional utilizado:** Maior ou igual (`>=`).
+*   **Justificativa:** A estrutura `SE-ENTÃO-SENÃO` é a mais adequada, pois permite avaliar uma condição única de forma clara e eficiente, direcionando o fluxo do programa para dois resultados possíveis (Aprovado ou Negado).
+*   **Conclusão do grupo:** O uso correto de operadores relacionais é fundamental para garantir que as regras de negócio de um sistema (como este simulador) sejam seguidas corretamente, evitando erros lógicos na aplicação de descontos.

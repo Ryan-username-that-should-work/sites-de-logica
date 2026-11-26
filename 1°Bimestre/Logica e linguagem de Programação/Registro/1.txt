@@ -1,0 +1,20 @@
+1
+ALGORITMO: Preparar Suco de Laranja Natural
+INÍCIO
+
+    Reúna os ingredientes e utensílios: 4 laranjas, açúcar/adoçante (opcional), água (opcional), gelo, faca, espremedor e jarra.
+    Lave bem as laranjas em água corrente para evitar contaminação ao cortar.
+    Se houver laranjas estragadas, descarte-as e substitua por frutas frescas.
+    Corte todas as laranjas ao meio, transversalmente, usando a faca.
+    Verifique se o espremedor está limpo e conectado à tomada (se for elétrico).
+    Posicione a metade da laranja sobre o cone do espremedor.
+    Aplique pressão e gire a fruta até extrair todo o suco.
+    Repita o processo com todas as metades de laranja cortadas.
+    Despeje o suco extraído na jarra, passando por uma peneira se preferir sem gomos.
+    Se o suco estiver muito concentrado ou ácido, adicione 200ml de água gelada.
+    Se o suco estiver azedo, adicione açúcar ou adoçante a gosto.
+    Misture bem com uma colher comprida até homogeneizar.
+    Adicione pedras de gelo na jarra para resfriar a bebida.
+    Experimente uma pequena amostra para validar o sabor.
+    Se o sabor estiver adequado, sirva o suco em copos limpos.
+    FIM

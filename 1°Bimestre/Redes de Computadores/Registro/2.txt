@@ -1,0 +1,8 @@
+2
+Cliente  	Barramento é viável? 	Justificativa (Prós/Contras) 	Alternativa Recomendada 	Estima de Custo (%)
+A: Fazenda (Sensores) 	Não 	1. Atenuação: O sinal em barramento coaxial ou série degrada em distâncias de 1km.
+2. Ponto Único de Falha: Um rompimento no cabo interrompe todos os sensores. 	Topologia Estrela (Wireless/LoRaWAN) para longo alcance sem cabos. 	Estrela (Wireless) pode ser 40% mais cara em equipamentos, mas economiza 80% em infraestrutura física.
+B: Advocacia (Dados Sigilosos) 	Não 	1. Insegurança: Em barramento, os dados passam por todos os nós (sniffing facilitado).
+2. Colisões: 15 PCs geram alto tráfego, causando lentidão crítica. 	Topologia Estrela (com Switch L2/L3) para segmentação e segurança. 	A Estrela é cerca de 30% a 50% mais cara devido ao switch e maior metragem de cabos.
+C: Laboratório Maker (Baixo Custo) 	Sim 	1. Economia Máxima: Menor gasto com cabos e dispensa o uso de switches caros.
+2. Simplicidade: Fácil montagem para fins educativos em espaços pequenos. 	Topologia Estrela (Barata) ainda seria melhor para evitar que um PC estrague a aula de todos. 	O Barramento é 20% a 30% mais barato que uma rede estrela básica.

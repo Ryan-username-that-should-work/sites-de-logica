@@ -1,0 +1,47 @@
+5
+Relatório de Testes: App de Quiz Educacional
+
+1. Identificação de Variáveis, Partições e Limites
+
+Variável 	Partição Válida 	Partição Inválida 	Valor Mínimo 	Valor Máximo
+Perguntas/Sessão 	[5, 50] 	< 5 ou > 50 	5 	50
+Tempo (segundos) 	[10, 60] 	< 10 ou > 60 	10 	60
+Pontos/Resposta 	[1, 10] 	< 1 ou > 10 	1 	10
+Idade Cadastro 	>= 13 	< 13 	13 	-
+Quiz Criado 	[5, 20] 	< 5 ou > 20 	5 	20
+
+2. Casos de Teste (Exemplos)
+
+ID: TC-001
+
+    Objetivo: Testar limite máximo de tempo por pergunta.
+
+    Técnica: Análise de valor-limite.
+
+    Entrada: Tempo-limite = 60 segundos.
+
+    Resultado esperado: Sistema aceita e mantém a pergunta ativa por exatamente 60s.
+
+ID: TC-002
+
+    Objetivo: Validar cadastro de usuário menor de idade.
+
+    Técnica: Particionamento de equivalência (inválida).
+
+    Entrada: Idade = 12 anos.
+
+    Resultado esperado: Sistema bloqueia o cadastro e exibe mensagem de erro.
+
+ID: TC-003
+
+    Objetivo: Testar criação de quiz com número mínimo de perguntas.
+
+    Técnica: Valor-limite.
+
+    Entrada: Número de perguntas = 5.
+
+    Resultado esperado: Sistema aceita a criação do quiz.
+
+3. Conclusão do Grupo
+
+A aplicação das técnicas de particionamento e valor-limite permitiu identificar que erros comuns de sistema ocorrem justamente nos extremos das faixas definidas (ex: exatamente 5 ou 60). Testar esses pontos críticos é essencial para garantir a robustez do aplicativo.

@@ -1,0 +1,20 @@
+7
+Registro de Controle de Mudanças - Livro da Vovó
+
+ID 	Data da Solicitação 	Descrição da Mudança 	Prioridade 	Status 	Data de Aprovação
+001 	05/03/2026 	Versão sem açúcar (uso de adoçante) 	Alta 	Em análise 	Pendente
+002 	05/03/2026 	Adicionar 1 colher de café na massa 	Baixa 	Aguardando 	Pendente
+
+Explicação das colunas escolhidas:
+
+    ID: Identificação única para facilitar o rastreio.
+
+    Data da Solicitação: Registra quando o pedido foi feito.
+
+    Descrição da Mudança: O que exatamente deve ser alterado na receita.
+
+    Prioridade: Nível de urgência (essencial para definir a ordem de trabalho).
+
+    Status: Em qual etapa do processo a mudança se encontra (ex: Em análise, Aguardando, Aprovado, Concluído).
+
+    Data de Aprovação: Marcação do momento em que a alteração foi autorizada pela "família" (gestores).

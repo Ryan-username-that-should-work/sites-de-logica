@@ -1,0 +1,14 @@
+4
+Planejamento de Testes: Mensagem Temporária
+
+Tipo de teste 	Mapeamento (Exemplo de teste) 	Priorização (Qtd de testes)
+Unitário 	Verificar se a função definirExpiracao(msg, 24) é chamada corretamente. 	3
+Integração 	Testar se o banco de dados exclui a mensagem após o timer do sistema disparar. 	3
+E2E (sistema) 	Enviar mensagem, aguardar 24h e verificar se ela sumiu do chat do remetente e destinatário. 	2
+Manual (aceitação) 	Abrir o app, enviar mensagem, validar se o usuário entende que ela irá expirar e confirmar visualmente o desaparecimento. 	2
+
+Justificativa da Priorização (Total: 10 testes):
+
+    Unitários e Integração (6 testes): Priorizados para garantir que a lógica de exclusão e a comunicação entre o app e o servidor funcionem perfeitamente.
+
+    E2E e Manual (4 testes): Focados em validar a experiência do usuário final, garantindo que o tempo de 24h seja preciso e que a funcionalidade seja compreensível.
