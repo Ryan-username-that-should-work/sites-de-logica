@@ -1,0 +1,35 @@
+Semana 24
+Pause e Responda 1:
+	Em qual etapa do handshake TLS o servidor prova sua identidade ao cliente?
+		Ao enviar o Certificate assinado pela CA.
+		Após o envio do Finished pelo cliente.
+		Quando o cliente envia o ClientHello.
+		Durante a troca da chave de sessão.
+Pause e Responda 2:
+	Em uma infraestrutura PKI, por que é recomendado usar uma CA intermediária em vez de assinar todos os certificados diretamente pela CA raiz?
+		Porque navegadores rejeitam CA raiz.
+    		Para manter a CA raiz offline e protegida.
+    		Para reduzir o tamanho dos certificados.
+    		Porque a CA raiz não suporta RSA.
+Pause e Responda 3:
+	No TLS mútuo (mTLS), o que diferencia a autenticação do servidor convencional (TLS comum)?
+		O servidor valida apenas o hostname do cliente.
+    		O cliente usa senha no lugar do certificado.
+    		O mTLS dispensa certificados assinados pela CA.
+    		Cliente e servidor validam certificados.
+Registro de aula:
+	Laboratório: TLS mútuo (mTLS) em Nginx
+		Materiais necessários
+
+    			Computador com internet;
+    			Editor de texto ou IDE para pseudocódigo;
+    			Caderno e caneta para rascunho;
+			Atividade 3.
+
+		Passo a passo
+
+    		Etapa 1: gere a chave privada, o CSR e o certificado do cliente utilizando a CA intermediária.
+    		Etapa 2: configure o Nginx para exigir certificados de cliente e analise o papel das diretivas de validação mTLS.
+    		Etapa 3: teste conexões com e sem certificado de cliente e registre os resultados do handshake.
+    		Etapa 4: explique a importância da validação do cliente e da proteção da chave privada no mTLS.
+    		Ao final, envie o roteiro de atividade prática respondido ou a imagem das respostas no caderno, no AVA.

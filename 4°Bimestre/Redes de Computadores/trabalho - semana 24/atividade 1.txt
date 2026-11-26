@@ -1,0 +1,167 @@
+Roteiro de Atividade Prática
+
+Nome:                                                                                     	 Turma:                     .
+
+Handshake TLS: rastreando a negociação
+
+Objetivos
+Identificar e descrever a função de cada mensagem trocada durante o handshake TLS 1.2, explicando como ocorre a autenticação do servidor e a negociação da comunicação segura.
+Analisar uma conexão HTTPS real utilizando OpenSSL, interpretando a cipher suite negociada e o certificado digital para compreender como são garantidas a confidencialidade, a integridade e a autenticidade da comunicação.
+
+Lista de materiais
+Computador com internet;
+Editor de texto ou IDE para pseudocódigo;
+Caderno e caneta para rascunhos.
+
+
+Contexto
+
+Vocês são analistas de segurança da empresa Securanza Shop, uma plataforma de e-commerce que recentemente passou a utilizar HTTPS em seus serviços. Seu gestor pediu que analisassem como ocorre o handshake TLS durante uma conexão HTTPS para ajudar na elaboração de um relatório de segurança da empresa.
+
+Antes de usar qualquer ferramenta, analisem as mensagens do handshake TLS 1.2 descritas na tabela:
+Mensagem
+Quem envia
+O que contém
+ClientHello
+Cliente
+Versão TLS suportada, lista de cipher suites, número aleatório do cliente
+ServerHello
+Servidor
+Versão TLS escolhida, cipher suite selecionada, número aleatório do servidor
+Certificate
+Servidor
+Certificado digital assinado pela CA (prova de identidade)
+ServerHelloDone
+Servidor
+Sinaliza que o servidor terminou sua parte da negociação
+ClientKeyExchange
+Cliente
+Chave pré-mestre cifrada com a chave pública do servidor
+ChangeCipherSpec
+Ambos
+Avisa que a partir daqui a comunicação será cifrada
+Finished
+Ambos
+Primeira mensagem cifrada – confirma que o handshake foi bem-sucedido
+
+
+Antes de seguir para os procedimentos, com base na tabela, anotem as respostas:
+Em que momento o cliente verifica se está falando com o servidor correto? 
+O que ele utiliza para fazer essa validação?
+
+
+
+
+
+Procedimento experimental
+
+Parte 1 | Trace o manual do Handshake
+
+Descrevam o fluxo de um handshake TLS para o cenário: um cliente iniciando uma conexão HTTPS com o servidor da Securanza Shop.
+
+Para cada etapa do handshake:
+Indiquem quem envia a mensagem:
+cliente;
+servidor.
+
+Expliquem, com suas palavras:
+o que essa etapa está fazendo;
+qual o objetivo dela na negociação TLS.
+
+Identifiquem:
+qual informação precisa ser validada;
+em qual momento o cliente passa a confiar no servidor.
+
+Respondam:
+Qual mensagem inicia a negociação?
+
+
+
+Em qual etapa o servidor apresenta sua identidade?
+
+
+
+Quando a comunicação começa a ser criptografada?
+
+
+
+O que ainda pode ser visualizado antes da criptografia da sessão?
+
+
+
+
+Parte 2 | Observando um handshake TLS real
+
+Observem as informações reais de uma conexão HTTPS utilizando OpenSSL. 
+
+Executem o comando abaixo no terminal:
+
+
+openssl s_client -connect google.com:443 2>&1 | grep -E "Cipher|Issuer"
+
+
+Esse comando filtra apenas as informações mais importantes do handshake TLS.
+
+Respondam: Qual cipher suite foi negociada na conexão? Escreva o nome completo exibido pelo OpenSSL.
+
+
+
+
+
+Analisem os componentes da cipher suíte. Exemplo:
+
+
+TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+
+
+
+Identifiquem:
+algoritmo de troca de chaves;
+algoritmo de autenticação;
+algoritmo de cifração;
+algoritmo de integridade.
+
+Registrem:
+a cipher suite identificada;
+o emissor do certificado digital;
+uma explicação resumida sobre:
+o papel da cipher suite;
+o papel da autoridade certificadora (CA) na segurança da conexão HTTPS.
+
+
+
+
+
+Parte 3 | Reflexão
+
+Respondam sobre o handshake TLS:
+Por que cliente e servidor precisam trocar informações antes de iniciar a comunicação criptografada?
+Por que essa negociação acontece antes do envio dos dados da sessão?
+
+
+
+
+
+Sobre segurança da conexão: se um atacante interceptasse o tráfego durante o handshake TLS:
+quais informações ele ainda conseguiria visualizar?
+o que ele não conseguiria alterar ou falsificar facilmente?
+Utilizem em sua explicação:
+certificado digital;
+chave pública;
+autenticação do servidor.
+
+
+
+
+
+
+
+
+Completem as frases:
+O ClientHello inicia o handshake informando ___________________.
+O servidor prova sua identidade enviando _____________________.
+A cipher suite define ____________________________________.
+O ChangeCipherSpec sinaliza que __________________________.
+
+
+[DESENVOLVIMENTO DE SISTEMAS]	[APLICAÇÕES EM NUVEM] [REDES DE COMPUTADORES E SEGURANÇA DA INFORMAÇÃO NA NUVEM]

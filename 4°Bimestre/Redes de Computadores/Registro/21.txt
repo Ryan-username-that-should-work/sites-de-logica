@@ -1,0 +1,38 @@
+21
+Planejamento de Topologia SDN com Mininet
+Parte 1 — Estrutura da Topologia Representada
+A rede da universidade InovaTech foi estruturada em uma topologia em árvore (Tree Topology):
+
+    Controlador Central ($c0$): Representa o plano de controle (Control Plane) e gerencia as regras de toda a rede.
+
+    Switch Central ($s1$): Atua no núcleo da rede (Core) conectando os switches dos laboratórios.
+
+    Switch de Borda ($s2$): Conecta os computadores do Laboratório A ($h1$ e $h2$).
+
+    Switch de Borda ($s3$): Conecta os computadores do Laboratório B ($h3$ e $h4$).
+
+    Canais de Dados (Linhas Contínuas): Interconectam $h1 \leftrightarrow s2$, $h2 \leftrightarrow s2$, $s2 \leftrightarrow s1$, $s1 \leftrightarrow s3$, $s3 \leftrightarrow h3$ e $s3 \leftrightarrow h4$.
+
+    Canal de Controle (Linhas Tracejadas): Liga individualmente $s1$, $s2$ e $s3$ ao controlador $c0$ via protocolo OpenFlow.
+
+Parte 2 — Esquema do Desenho da Topologia (Representação Visual)
+Plaintext
+
+                       +-------------------+
+                       | Controlador (c0)  |
+                       +---------+---------+
+                                 :  (Canal de Controle - OpenFlow)
+            +--------------------+--------------------+
+            :                    :                    :
+    +-------+-------+    +-------+-------+    +-------+-------+
+    |  Switch (s2)  |----+  Switch (s1)  |----+  Switch (s3)  |
+    +---+-------+---+    +---------------+    +---+-------+---+
+        |       |                                 |       |
+      +---+   +---+                             +---+   +---+
+      |h1 |   |h2 |                             |h3 |   |h4 |
+      +---+   +---+                             +---+   +---+
+      [ Laboratório A ]                         [ Laboratório B ]
+
+Parte 3 — Descrição Passo a Passo do Fluxo de Comunicação ($h1 \text{ ping } h4$)
+
+    Envio e falta de regras em $s2$: O host $h1$ envia o pacote com destino a $h4$. O switch $s2$ recebe o pacote, mas, por não ter uma regra cadastrada na sua tabela de fluxo para esse destino, faz uma consulta ao controlador $c0$ via OpenFlow (Packet-In). 

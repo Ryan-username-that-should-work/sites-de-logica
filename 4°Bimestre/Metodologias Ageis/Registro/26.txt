@@ -1,0 +1,78 @@
+26
+Etapa 1 | Conhecendo as Ferramentas
+
+    Por que uma equipe precisaria analisar tanto a aplicação quanto a infraestrutura?
+
+
+    Garantir a segurança exige uma abordagem em camadas (DevSecOps). De nada adianta ter uma aplicação com código perfeito se a infraestrutura onde ela roda possui portas expostas ou armazenamento público. Da mesma forma, uma infraestrutura totalmente protegida não impede ataques caso a aplicação web possua falhas de autenticação ou injeção de código.
+
+    Quais problemas poderiam existir em cada uma dessas camadas?
+
+
+        Camada de Aplicação: Vulnerabilidades de runtime como Cross-Site Scripting (XSS), SQL Injection, gerenciamento inadequado de sessões e falta de validação em entradas de formulários.
+
+        Camada de Infraestrutura: Armazenamentos em nuvem (buckets S3) configurados com acesso público, permissões excessivas de IAM, ausência de criptografia e portas de comunicação desnecessariamente abertas.
+
+Etapa 2 | Analisando um Relatório do ZAP
+
+    O problema foi encontrado na aplicação ou na infraestrutura?
+
+
+    Na aplicação (especificamente na página de login /login).
+
+    O ZAP precisou que a aplicação estivesse em execução para realizar essa análise?
+
+
+    Sim. O OWASP ZAP é uma ferramenta de Teste de Segurança de Aplicação Dinâmica (DAST), o que exige que a aplicação esteja ativa em um ambiente de execução para simular e enviar requisições.
+
+    O alerta deve ser ignorado ou investigado pela equipe? Justifique.
+
+
+    Deve ser investigado e corrigido. A vulnerabilidade apontada é o Cross-Site Scripting (XSS), que permite a invasores injetar scripts maliciosos nos navegadores dos usuários para roubar cookies de sessão, sequestrar contas ou realizar redirecionamentos indevidos.
+
+Etapa 3 | Analisando um Relatório do Checkov
+
+    O problema foi encontrado na aplicação ou na infraestrutura?
+
+
+    Na infraestrutura (análise de um código Terraform/IaC para recurso de armazenamento AWS S3).
+
+    Qual risco uma configuração pública pode representar?
+
+
+    Permite que qualquer pessoa na internet acesse, leia e baixe os arquivos armazenados no bucket, podendo ocasionar vazamento de dados confidenciais, segredos corporativos ou informações de clientes.
+
+    Por que identificar esse problema antes do deploy é vantajoso?
+
+
+    Aplica o conceito de Shift Left Security, permitindo corrigir a configuração diretamente no código-fonte de IaC antes que qualquer recurso inseguro seja realmente provisionado na nuvem, evitando incidentes de segurança e custos de remediação em produção.
+
+Etapa 4 | Comparando os Resultados
+Situação DOCX	Ferramenta mais adequada DOCX
+Encontrar vulnerabilidade em uma página web.
+
+	
+OWASP ZAP
+
+
+Verificar configuração insegura em Terraform.
+
+	
+Checkov
+
+
+Testar uma aplicação em execução.
+
+	
+OWASP ZAP
+
+
+Revisar infraestrutura antes da publicação.
+
+	
+Checkov
+
+
+Etapa 5 | Registro Final
+
+    O OWASP ZAP realiza análises dinâmicas (DAST) simulando ataques em tempo de execução na aplicação web. O Checkov efetua análises estáticas (SAST/IaC) buscando configurações inadequadas em códigos de infraestrutura antes do deploy. A utilização conjunta de ambas no pipeline de CI/CD proporciona cobertura de segurança ponta a ponta, protegendo tanto a aplicação quanto o ambiente operacional.

@@ -1,0 +1,79 @@
+25
+Relatório Técnico: Cálculo do Error Budget e Política de Congelamento de Releases
+Resposta à Pergunta Rápida (Etapa 1)
+Por que uma equipe não usa 100% como meta prática em todos os casos?
+
+    Buscar 100% de disponibilidade é financeiramente inviável e tecnicamente impraticável, pois exige redundâncias extremas e impede a equipe de realizar mudanças no sistema. Um SLO de 100% elimina qualquer margem de erro, travando a inovação e o lançamento de novas funcionalidades. O error budget cria uma margem controlada de risco para que a equipe inove sem comprometer a experiência do usuário.
+
+1. Cálculo do Error Budget Mensal
+
+    Período considerado: 30 dias ($30 \times 24 \times 60 = 43.200\text{ minutos}$).
+
+    SLO de disponibilidade: 99,9% no mês.
+
+    Percentual de Error Budget: $100\% - 99,9\% = 0,1\%$ do tempo total.
+
+    Budget em minutos: $0,1\% \text{ de } 43.200\text{ minutos} = 43,2\text{ minutos}$.
+
+2. Análise das Situações Propostas
+
+    Situação A (10 minutos de indisponibilidade acumulada):
+
+
+        Consumo do Budget: $\frac{10}{43,2} \approx 23,15\%$ do budget consumido.
+
+        Espaço seguro: Sim, restam 33,2 minutos de margem.
+
+        Ação/Recomendação: Manter. O ambiente está estável e o lançamento de novas funcionalidades pode seguir o fluxo normal.
+
+    Situação B (32 minutos de indisponibilidade acumulada):
+
+
+        Consumo do Budget: $\frac{32}{43,2} \approx 74,07\%$ do budget consumido.
+
+        Espaço seguro: Reduzido; restam apenas 11,2 minutos de margem.
+
+        Ação/Recomendação: Revisar. A equipe deve agir com cautela, aumentando o rigor nos testes e homologações antes de novos deploys.
+
+    Situação C (47 minutos de indisponibilidade acumulada):
+
+
+        Consumo do Budget: $\frac{47}{43,2} \approx 108,80\%$ do budget consumido (estourado em 3,8 minutos).
+
+        Espaço seguro: Não há. O budget foi completamente esgotado.
+
+        Ação/Recomendação: Congelar. Paralisação imediata de releases não emergenciais até a estabilização do sistema e início do próximo ciclo.
+
+3. Política de Gatilhos para Implantação de Releases
+Faixa	Nível de Consumo do Budget	Ação e Diretriz Operacional
+Faixa Verde (Budget Confortável)	
+0% a 50%
+
+
+(até 21,6 min de parada)
+
+	
+Releases liberados normalmente. O time tem margem segura para lançar novas funcionalidades e realizar experimentos em produção.
+
+Faixa Amarela (Atenção Operacional)	
+50,1% a 100%
+
+
+(de 21,6 min a 43,2 min de parada)
+
+	
+Releases com restrição e revisão estrita. Mudanças requerem aprovação dupla, janelas de menor tráfego e plano claro de rollback.
+
+Faixa Vermelha (Bloqueio / Freeze)	
+Acima de 100%
+
+
+(mais de 43,2 min de parada)
+
+	
+Congelamento total de releases não emergenciais. Toda a equipe redireciona o foco para correção de bugs, melhoria de estabilidade e dívida técnica.
+
+4. Conclusão
+A definição de uma política clara baseada em Error Budget resolve o conflito clássico entre as equipes de Desenvolvimento (que buscam velocidade para lançar novas funcionalidades) e de Operações/SRE (que buscam estabilidade).
+
+Ao quantificar a margem de erro tolerável, a tomada de decisão deixa de ser subjetiva e passa a ser orientada por dados objetivos. O congelamento temporário de releases em cenários críticos protege o SLO, diminui o risco de falhas em cadeia e garante a confiabilidade do serviço sem paralisar a inovação de forma contínua.

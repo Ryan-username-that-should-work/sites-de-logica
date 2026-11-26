@@ -1,0 +1,92 @@
+24
+1. Código Python do Quiz (quiz_ciencias.py)
+
+
+Python
+
+# Listas de perguntas e respostas sobre Ciências
+perguntas = [
+    "Qual é o maior planeta do Sistema Solar? ",
+    "Qual é o gás essencial para a respiração humana? ",
+    "Qual é o órgão responsável por bombear o sangue no corpo? ",
+    "Qual é o processo pelo qual as plantas produzem seu próprio alimento? ",
+    "Qual é o satélite natural do planeta Terra? "
+]
+
+respostas = ["júpiter", "oxigênio", "coração", "fotossíntese", "lua"]
+
+# Variável de pontuação criada antes do loop
+pontos = 0
+
+print("=== QUIZ TEMÁTICO DE CIÊNCIAS ===\n")
+
+# Loop for com range(5) para percorrer as 5 perguntas
+for i in range(5):
+    resposta_usuario = input(f"Pergunta {i+1}: {perguntas[i]}").strip().lower()
+    
+    # Validação e verificação da resposta
+    if resposta_usuario == respostas[i].lower():
+        print("Resposta correta! +1 ponto.\n")
+        pontos += 1
+    else:
+        print(f"Resposta incorreta! A resposta correta é: {respostas[i]}\n")
+
+# Exibição da pontuação final
+print("=" * 35)
+print(f"Pontuação final: {pontos} de 5 acertos.")
+
+# Mensagem personalizada após o loop (if / elif / else)
+if pontos == 5:
+    print("Perfeito! Você é um expert em ciências!")
+elif pontos >= 3:
+    print("Bom trabalho! Você mandou bem.")
+elif pontos >= 1:
+    print("Foi por pouco! Continue tentando.")
+else:
+    print("Que tal estudar mais um pouco?")
+
+
+
+2. Registro Formal (Respostas para o caderno e relatório)
+
+
+Resultados de Teste nos diferentes cenários:
+
+    Acertando todas as 5 perguntas:
+
+
+        Pontuação final: 5 de 5 acertos.
+
+
+        Mensagem: "Perfeito! Você é um expert em ciências!"
+
+
+    Acertando 3 perguntas:
+
+
+        Pontuação final: 3 de 5 acertos.
+
+
+        Mensagem: "Bom trabalho! Você mandou bem."
+
+
+    Errando todas as perguntas (0 acertos):
+
+
+        Pontuação final: 0 de 5 acertos.
+
+
+        Mensagem: "Que tal estudar mais um pouco?"
+
+
+Questões Teóricas:
+
+    O que acontece se colocarmos a condição pontos >= 1 antes de pontos == 5?
+
+
+        O Python avalia a estrutura condicional na ordem em que foi escrita. Se a condição pontos >= 1 vier primeiro, qualquer pontuação maior ou igual a 1 (incluindo o valor 5) ativará esse primeiro bloco. Dessa forma, mesmo um jogador que acertou todas as 5 perguntas receberá a mensagem "Foi por pouco! Continue tentando.", pois o teste pontos == 5 nunca chegará a ser executado.
+
+    Por que as mensagens personalizadas precisam ficar depois do loop e não dentro dele?
+
+
+        As mensagens avaliam o desempenho global do jogador, e a pontuação total só é conhecida após o encerramento de todas as perguntas. Se a verificação ficasse dentro do loop, o programa exibiria o diagnóstico do desempenho repetidamente a cada resposta informada. 

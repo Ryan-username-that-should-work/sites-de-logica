@@ -1,0 +1,82 @@
+24
+Laboratório: TLS Mútuo (mTLS) em Nginx
+Pergunta Inicial (Contextualização)
+Por que apenas autenticar o servidor não é suficiente quando dois sistemas internos trocam dados sensíveis?
+
+    Apenas autenticar o servidor garante que o cliente está conversando com a API legítima, mas não impede que requisições não autorizadas venham de dentro da própria rede. Em um modelo Zero Trust, a rede interna é considerada insegura; portanto, se um atacante ou servidor comprometido tiver acesso à rede interna, ele conseguirá disparar requisições à API sem restrições a menos que o servidor também exija a validação da identidade do cliente via mTLS.
+
+Parte 1 | Preparando os Certificados do Cliente
+Qual arquivo o servidor usará para fazer essa verificação?
+
+    O arquivo ca-intermediaria.crt (o certificado da CA intermediária responsável por assinar o certificado do cliente).
+
+Parte 2 | Configurando o Nginx para mTLS
+Preenchimento das Diretivas no Nginx:
+Nginx
+
+server {
+   listen 443 ssl;
+   server_name api.corpbank.internal;
+
+   ssl_certificate     /caminho/para/servidor.crt;
+   ssl_certificate_key /caminho/para/servidor.key;
+
+   # Diretivas preenchidas
+   ssl_client_certificate /caminho/para/ca-intermediaria.crt;
+   ssl_verify_client on;
+
+   location / {
+       root /var/www/html;
+       index index.html;
+   }
+}
+
+Respostas:
+
+    O que a diretiva ssl_client_certificate instrui o Nginx a fazer?
+
+        Define o arquivo que contém os certificados da Autoridade Certificadora (CA) confiável usada para verificar a assinatura e a validade dos certificados apresentados pelos clientes.
+
+    O que acontece quando ssl_verify_client está definido como on e um cliente tenta se conectar sem apresentar um certificado?
+
+        O Nginx interrompe o handshake TLS e rejeita a conexão, retornando o erro 400 Bad Request (especificamente 400 No required SSL certificate was sent).
+
+    Por que o arquivo indicado em ssl_client_certificate é o da CA intermediária e não o certificado do cliente diretamente?
+
+        Porque a verificação é baseada em uma Cadeia de Confiança (PKI). Ao confiar na CA intermediária, o Nginx é capaz de validar qualquer certificado de cliente emitido e assinado por essa mesma autoridade, sem precisar atualizar as configurações do servidor a cada novo cliente cadastrado.
+
+Parte 3 | Testando o mTLS
+
+    Teste 1: Conexão sem certificado de cliente
+
+        Comando: curl -k [https://api.corpbank.internal/](https://api.corpbank.internal/)
+
+        Resultado anotado: curl: (56) OpenSSL SSL_read: error:14094412:SSL routines:ssl3_read_bytes:sslv3 alert bad certificate ou resposta HTTP 400 Bad Request (No required SSL certificate was sent). A conexão é bloqueada no handshake.
+
+    Teste 2: Conexão com certificado de cliente válido
+
+        Comando: curl -k --cert cliente.crt --key cliente.key [https://api.corpbank.internal/](https://api.corpbank.internal/)
+
+        Resultado anotado: HTTP 200 OK (Página de resposta/dados JSON recebidos com sucesso). O Nginx autentica o cliente e processa a requisição.
+
+Parte 4 | Refletindo sobre o Procedimento
+
+    Qual é a diferença entre um cliente que não apresenta certificado e um cliente que apresenta um certificado não confiável? Expliquem por que ambos são rejeitados pelo servidor.
+
+            Sem certificado: O cliente falha na etapa de envio da credencial solicitada pelo servidor durante a negociação mTLS.
+
+            Certificado não confiável: O cliente envia um certificado, mas a assinatura não bate com a CA configurada em ssl_client_certificate ou o certificado está expirado/revogado.
+
+            Por que ambos são rejeitados: Em ambos os casos, a política Zero Trust não é satisfeita. O Nginx exige a comprovação criptográfica inequívoca da identidade antes de autorizar a troca de dados HTTP.
+
+    Por que a chave privada do cliente (cliente.key) precisa ser protegida? O que um atacante poderia fazer se tivesse acesso a essa chave?
+
+        A chave privada é a prova de identidade do cliente no mTLS. Se um atacante obtiver a cliente.key, ele poderá forjar a identidade do cliente autorizado, realizar requisições autenticadas diretamente na API interna do banco e contornar a segurança do mTLS.
+
+    Preenchimento das frases:
+
+        No TLS convencional, apenas o servidor prova sua identidade.
+
+        No mTLS, o cliente também precisa provar sua identidade apresentando seu certificado digitais (assinado pela CA confiável).
+
+        O Nginx usa a diretiva ssl_client_certificate para indicar qual CA valida os clientes e ssl_verify_client para tornar obrigatório o certificado do cliente.

@@ -1,0 +1,44 @@
+21
+Passo 1: Quadro de Indicadores
+Métrica DORA	Memória de Cálculo (Como você chegou ao resultado)	Resultado Final
+Lead Time Médio	
+Funcionalidade A: 01/04 (09h) a 03/04 (15h) = 54h.
+
+
+Funcionalidade B: 02/04 (14h) a 04/04 (10h) = 44h.
+
+
+Média: (54h + 44h) / 2.
+
+	49 horas (2 dias e 1 hora)
+Frequência de Deploy	
+Total de 8 deploys no período de 2 semanas (14 dias).
+
+
+Cálculo: 8 deploys / 2 semanas.
+
+	4 deploys por semana (0,57/dia)
+MTTR (Recuperação)	
+Incidente 1 = 2 horas; Incidente 2 = 3 horas.
+
+
+Média: (2h + 3h) / 2.
+
+	2,5 horas (2h 30min)
+Change Fail Rate	
+2 deploys com erro crítico em um total de 8 deploys.
+
+
+Cálculo: (2 / 8) * 100.
+
+	25%
+Passo 2: Análise e Diagnóstico
+
+    Gargalo principal: O maior risco atual está na estabilidade do sistema. Embora a equipe mantenha uma boa frequência de deploys (4 por semana) e um tempo de recuperação razoável (MTTR de 2,5 horas), a taxa de falha nas alterações (Change Fail Rate) está em 25%. Isso indica que 1 a cada 4 deploys causa um erro crítico em produção.
+
+    Impacto no negócio: Manter uma taxa de falhas de 25% degrada a experiência do usuário, diminui a confiança do cliente na qualidade da plataforma e sobrecarrega a equipe com resoluções de incidentes não planejados.
+
+    Melhoria técnica: A implementação de uma suíte de testes automatizados (unitários e de integração) integrada ao pipeline de CI/CD permite identificar regressões antes do deploy. Isso impede que códigos com erros cheguem ao ambiente de produção, reduzindo diretamente o Change Fail Rate.
+
+Passo 3: Plano de Ação
+Recomendação: Implementar testes automatizados de regressão e etapas de validação contínua no pipeline de CI/CD para barrar erros críticos antes da implantação, reduzindo o Change Fail Rate de 25% para menos de 10%.

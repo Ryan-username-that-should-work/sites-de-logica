@@ -1,0 +1,40 @@
+23
+Diagnóstico e Respostas Técnicas para Entrega no AVA
+1. Problema da Imagem Atual
+A imagem atual é pouco otimizada porque inclui todo o ecossistema de compilação juntamente com o ambiente de execução. Isso traz os seguintes impactos:
+
+    Desempenho e Armazenamento: Imagens grandes tornam os downloads e deploys lentos e consomem espaço desnecessário no repositório (registry).
+
+    Segurança: Manter compiladores, shells, gerenciadores de pacotes e dependências de desenvolvimento na imagem de produção aumenta significativamente a superfície de ataque, deixando o contêiner exposto a vulnerabilidades não relacionadas à aplicação.
+
+2. Como o Multi-Stage Build Ajuda
+O multi-stage build permite dividir a criação do contêiner em múltiplas etapas dentro de um único Dockerfile. Ele isola o processo de compilação da execução final, permitindo copiar apenas o artefato compilado da etapa anterior para a imagem definitiva. Toda a "sujeira" e as ferramentas pesadas de build são descartadas automaticamente ao final do processo.
+
+3. Uso de Imagens Slim ou Distroless na Etapa Final
+Faz total sentido usar imagens slim ou distroless na etapa final.
+
+    Imagens slim removem documentação, testes e pacotes dispensáveis do sistema operacional.
+
+    Imagens distroless contêm apenas a aplicação e suas dependências de tempo de execução, sem shell (/bin/sh ou /bin/bash), gerenciadores de pacotes ou utilitários de terminal. Isso maximiza a segurança (dificultando a ação de invasores) e reduz drasticamente o tamanho final do contêiner.
+
+4. Divisão dos Elementos por Etapa
+
+    Etapa de Build (Builder Stage):
+
+        Imagem base completa com SDK e compiladores (ex: golang:1.22, node:20, maven:3.9).
+
+        Código-fonte bruto.
+
+        Gerenciadores de dependências de desenvolvimento (npm, pip, maven, etc.).
+
+        Ferramentas de compilação, pacotes temporários e arquivos de cache.
+
+    Imagem Final (Runtime Stage):
+
+        Imagem base mínima (distroless ou alpine/slim).
+
+        O artefato/binário executável compilado na etapa de build.
+
+        Apenas as dependências estritamente necessárias para a execução da aplicação.
+
+        Configurações de ambiente (ENV), porta exposta (EXPOSE) e o comando de inicialização (ENTRYPOINT ou CMD).

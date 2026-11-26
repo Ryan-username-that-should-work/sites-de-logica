@@ -1,0 +1,88 @@
+23
+Python
+
+# 1. Funções reutilizadas da aula anterior
+def calcular_media_vendas(vendas):
+    if not vendas:
+        return 0.0
+    return sum(vendas) / len(vendas)
+
+
+def classificar_desempenho(media):
+    if media >= 30:
+        return "Alto"
+    elif media >= 10:
+        return "Médio"
+    else:
+        return "Baixo"
+
+
+# 2. Função de geração, ordenação, exibição e salvamento do ranking
+def gerar_ranking_desempenho(produtos_dados):
+    resultados = []
+
+    # Processamento de cada produto com as funções de cálculo e classificação
+    for produto, vendas in produtos_dados:
+        media = calcular_media_vendas(vendas)
+        desempenho = classificar_desempenho(media)
+        resultados.append([produto, media, desempenho])
+
+    # 3. Ordenação dos resultados da maior para a menor média
+    resultados.sort(key=lambda item: item[1], reverse=True)
+
+    # 4. Exibição do ranking na tela
+    print("\n" + "=" * 32)
+    print("    RANKING DE DESEMPENHO")
+    print("=" * 32)
+    for i, item in enumerate(resultados, start=1):
+        print(f"{i}. {item[0]} - {item[1]:.1f} - {item[2]}")
+
+    # 5. Salvamento do ranking em arquivo de texto (ranking.txt)
+    with open("ranking.txt", "w", encoding="utf-8") as arquivo:
+        for i, item in enumerate(resultados, start=1):
+            arquivo.write(f"{i};{item[0]};{item[1]:.1f};{item[2]}\n")
+
+    print("\nRanking gerado e salvo com sucesso em 'ranking.txt'!")
+
+
+# 6. Integração ao Menu Principal
+def menu_principal():
+    # Base de produtos com suas respectivas vendas registradas
+    produtos_dados = [
+        ["Caderno", [12.0, 16.0, 14.0]],
+        ["Caneta", [20.0, 20.0, 20.0]],
+        ["Mochila", [35.0, 45.0, 40.0]],
+        ["Borracha", [4.0, 5.0, 4.5]],
+    ]
+
+    continuar = True
+    while continuar:
+        print("\n=== SISTEMA DE GESTÃO ===")
+        print("1 - Consultar Ranking de Desempenho")
+        print("0 - Sair")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            gerar_ranking_desempenho(produtos_dados)
+        elif opcao == "0":
+            print("Encerrando o programa...")
+            continuar = False
+        else:
+            print("Opção inválida! Tente novamente.")
+
+
+if __name__ == "__main__":
+    menu_principal()
+
+Resumo do Cumprimento do Roteiro
+
+    Reutilização de funções: Mantidas as estruturas de calcular_media_vendas() e classificar_desempenho().
+
+    Estrutura dos Resultados: Criação de sublistas contendo [produto, media, desempenho].
+
+    Ordenação: Aplicação de .sort(key=lambda item: item[1], reverse=True) para posicionar os produtos da maior para a menor média.
+
+    Exibição Formatada: Utilização de enumerate para numeração de 1 em diante.
+
+    Persistência em Arquivo: Uso do bloco with open("ranking.txt", "w") registrando as linhas no formato posicao;produto;media;desempenho. 

@@ -1,0 +1,30 @@
+24
+1 e 2 – Quadro de Necessidades e Objetos do Kubernetes
+Necessidade	Objeto ou mecanismo mais adequado
+Manter vários pods da aplicação
+
+
+	Deployment
+Recriar pods com falha
+
+
+	Deployment
+Acesso estável à aplicação
+
+
+	Service
+Guardar configuração fora da imagem
+
+
+	ConfigMap
+Atualizar sem parar tudo
+
+
+	Rolling update
+Voltar para a versão anterior
+
+
+	Rollback
+3 – Justificativa para Aplicações Stateless
+
+    Resposta: Aplicações stateless funcionam perfeitamente nesse cenário porque não armazenam dados ou estado dentro dos pods, permitindo que qualquer instância seja criada, recriada, escalada ou destruída sem causar perda de informações ou interrupção do serviço para o usuário.

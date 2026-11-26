@@ -1,0 +1,7 @@
+19
+1. Falta de tempo para cozinhar refeições saudáveis. Público: estudantes e trabalhadores. Necessidade: praticidade na alimentação.
+2. Aplicativo de marmitas saudáveis congeladas. Serviço de entrega de refeições prontas.
+3. Escolhe o prato no app, faz o pedido e recebe em casa. Baixar o app, cadastrar-se e selecionar a refeição.
+4. Conhece pelo anúncio, baixa o app, compra e recebe. Interface intuitiva e entrega rápida.
+5. [Esquema de fluxo: App > Escolha > Pagamento > Entrega].
+6. Sim, clara, simples e conectada ao problema.

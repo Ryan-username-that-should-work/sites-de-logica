@@ -1,0 +1,66 @@
+22
+Análise de Conformidade de Cadastro com a LGPD
+1. Registro Formal — Análise dos Elementos do Formulário
+
+
+Elemento Analisado 1: Aviso sobre uso dos dados ("Seus dados poderão ser usados pela plataforma")
+
+
+    Está presente? Sim.
+
+    Está claro para o titular? Não.
+
+    O que esse elemento informa? Informa de maneira genérica que a plataforma fará algum uso dos dados informados.
+
+    O que precisa melhorar? Deve especificar a finalidade exata do tratamento de dados (ex.: uso exclusivo para gestão da inscrição e emissão de certificados das oficinas) conforme o Princípio da Finalidade e Transparência da LGPD.
+
+
+
+Elemento Analisado 2: Caixa de seleção / Consentimento ("Li e concordo")
+
+
+    Está presente? Sim.
+
+    Está claro para o titular? Não.
+
+    O que esse elemento informa? Solicita uma concordância genérica do usuário para prosseguir.
+
+    O que precisa melhorar? O consentimento deve ser livre, informado e inequívoco. É necessário explicitar ao que o usuário está consentindo e permitir que ele aceite os Termos e a Política de Privacidade de forma clara e separada de opções secundárias (como envio de marketing).
+
+
+
+Elemento Analisado 3: Link para documento legal ("Política")
+
+
+    Está presente? Sim.
+
+    Está claro para o titular? Não.
+
+    O que esse elemento informa? Aponta para um documento de política localizado no rodapé.
+
+    O que precisa melhorar? O nome deve ser completo ("Política de Privacidade") e o link deve ser posicionado de forma visível e direta junto ao formulário e à caixa de aceite, garantindo fácil acesso ao documento antes do envio da inscrição.
+
+
+
+Elemento Analisado 4: Coleta de campos de identificação e contato (Nome, E-mail, Telefone, Escola, Curso, Cidade)
+
+
+    Está presente? Sim.
+
+    Está claro para o titular? Parcialmente.
+
+    O que esse elemento informa? Solicita os dados pessoais necessários para o cadastro na plataforma.
+
+    O que precisa melhorar? Indicar explicitamente quais campos são obrigatórios ou opcionais e justificar a necessidade de cada dado (ex.: a escola e a cidade para organizar a logística das oficinas), respeitando o Princípio da Minimização dos Dados.
+
+2. Três Melhorias Concretas Propostas para o Formulário
+
+    Inclusão do Texto de Finalidade Explícita: Adicionar um aviso claro acima do botão de envio informando exatamente para que os dados serão utilizados (ex.: "Os dados coletados serão utilizados exclusivamente para a organização das oficinas, confirmação de presença e emissão de certificados").
+
+    Atualização do Checkbox e Termos de Aceite: Alterar a caixa de seleção para: "Li e concordo com a [Política de Privacidade] e os [Termos de Uso] da plataforma", com links diretos e destacados.
+
+    Inclusão de Informações sobre Direitos do Titular e Encarregado (DPO): Disponibilizar um canal direto de contato no rodapé do formulário para que o estudante/titular possa exercer seus direitos (ex.: "Para solicitar a exclusão ou alteração dos seus dados, entre em contato via e-mail: privacidade@inofatech.edu.br").
+
+3. Justificativa das Melhorias
+
+    As melhorias garantem a conformidade do formulário com a LGPD ao respeitar os princípios da transparência, finalidade e necessidade. Ao detalhar o uso dos dados e disponibilizar acesso facilitado à Política de Privacidade e ao canal de atendimento, o titular tem seu consentimento devidamente esclarecido e obtém pleno controle sobre seus dados pessoais, assegurando o exercício de seus direitos de acesso, correção e exclusão. 

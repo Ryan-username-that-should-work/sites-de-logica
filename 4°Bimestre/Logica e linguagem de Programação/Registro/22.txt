@@ -1,0 +1,117 @@
+22
+def mostrar_menu(total_produtos):
+    print("\n" + "=" * 32)
+    print("     PAPELARIA PONTO CERTO")
+    print("=" * 32)
+    print(f"Produtos cadastrados: {total_produtos}")
+    print("1 - Cadastrar produto")
+    print("2 - Consultar produto")
+    print("3 - Listar produtos")
+    print("0 - Sair")
+    print("=" * 32)
+
+
+def cadastrar_produto(produtos):
+    print("\n--- CADASTRO DE PRODUTO ---")
+    nome = input("Nome do produto: ").strip()
+
+    # Desafio de Evolução: Impedir o cadastro de produtos com o mesmo nome
+    for prod in produtos:
+        if prod[0].lower() == nome.lower():
+            print("Erro: Já existe um produto cadastrado com esse nome!")
+            return
+
+    preco_valido = False
+    while not preco_valido:
+        try:
+            preco = float(input("Preço do produto (maior que zero): R$ "))
+            if preco > 0:
+                preco_valido = True
+            else:
+                print("Preço inválido. Digite um valor maior que zero.")
+        except ValueError:
+            print("Entrada inválida! Digite apenas números.")
+
+    produtos.append((nome, preco))
+    print(f"Produto '{nome}' cadastrado com sucesso!")
+
+
+def consultar_produto(produtos):
+    print("\n--- CONSULTA DE PRODUTO ---")
+    if not produtos:
+        print("Nenhum produto cadastrado para consulta.")
+        return
+
+    nome_busca = input("Digite o nome do produto: ").strip()
+    encontrado = False
+    i = 0
+
+    while i < len(produtos) and not encontrado:
+        if produtos[i][0].lower() == nome_busca.lower():
+            print(
+                f"Produto encontrado: "
+                f"{produtos[i][0]} - R$ {produtos[i][1]:.2f}"
+            )
+            encontrado = True
+        i += 1
+
+    if not encontrado:
+        print("Produto não encontrado.")
+
+
+def listar_produtos(produtos):
+    # Missão 3: Tratando situações especiais (lista vazia)
+    if not produtos:
+        print("\nNenhum produto cadastrado.")
+        return
+
+    # Missão 2 & Desafio: Ordenação alfabética e apresentação formatada
+    produtos_ordenados = sorted(produtos, key=lambda p: p[0].lower())
+
+    print("\n=== Produtos cadastrados ===")
+    for idx, (nome, preco) in enumerate(produtos_ordenados, start=1):
+        print(f"{idx}. {nome:<12} ........ R$ {preco:.2f}")
+
+    # Missão 4: Resumo do estoque
+    print(f"\nTotal de produtos: {len(produtos)}")
+
+
+def main():
+    produtos = []
+    continuar = True
+
+    while continuar:
+        mostrar_menu(len(produtos))
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            cadastrar_produto(produtos)
+        elif opcao == "2":
+            consultar_produto(produtos)
+        elif opcao == "3":
+            listar_produtos(produtos)
+        elif opcao == "0":
+            print("\nSistema encerrado com sucesso. Até logo!")
+            continuar = False
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+if __name__ == "__main__":
+    main()
+
+Resumo das implementações do Roteiro
+
+    Opção 3 no Menu (Missão 1): Conectada diretamente à função listar_produtos(produtos).
+
+    Formatação Visual (Missão 2): Exibição numerada e alinhada (1. Caneta .......... R$ 2.50).
+
+    Tratamento de Lista Vazia (Missão 3): Mensagem "Nenhum produto cadastrado." quando a lista não possui itens.
+
+    Contagem do Estoque (Missão 4): Apresentação do Total de produtos ao final do relatório.
+
+    Desafios de Evolução Implementados (Missão 5):
+
+        Impedimento de cadastro de produtos duplicados (mesmo nome).
+
+        Ordenação alfabética dos produtos antes de exibir a listagem. 

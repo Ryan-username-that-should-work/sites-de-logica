@@ -1,0 +1,324 @@
+26
+Python
+
+def formatar_produto(nome, preco):
+    return f"{nome:<12} ........ R$ {preco:.2f}"
+
+
+
+2. Encontrem outra repetição
+
+
+Quais funções precisam localizar um produto pelo nome?
+
+
+        consultar_produto()
+
+        cadastrar_produto() (na checagem de duplicidade de nome)
+
+        registrar_venda() (na validação de existência do produto no catálogo)
+
+
+
+3. Transformem a busca em uma função
+
+
+Implementação da função de busca:
+
+
+Python
+
+def buscar_produto(produtos, nome):
+    for prod in produtos:
+        nome_prod = prod[0] if isinstance(prod, (list, tuple)) else prod
+        if nome_prod.lower() == nome.lower():
+            return prod
+    return None
+
+
+
+4. Procurem mais uma oportunidade de reorganização
+
+
+    Escolha: Opção A – Reorganizar a validação do preço.
+
+    Trecho escolhido: Validação e leitura de preços de produtos informados pelo usuário via input().
+
+    Função proposta: ler_preco_valido(mensagem)
+
+
+
+
+5. Façam uma revisão da refatoração
+
+
+
+
+Tabela de Responsabilidades Únicas:
+
+
+Função	Responsabilidade Única
+formatar_produto()	
+Retornar uma string formatada padronizada para exibição do nome e preço de um produto.
+
+buscar_produto()	
+Localizar um produto pelo nome na lista de produtos e retorná-lo (ou None se não existir).
+
+ler_preco_valido()	
+Realizar a leitura, conversão para decimal e validação de preço positivo com tratamento de exceções.
+
+
+
+Comparação de Código (Antes vs. Depois):
+
+
+    O que ficou menor, mais claro ou menos repetido?
+
+    As estruturas de repetição para buscar produtos (for com comparações .lower()) e os blocos while com try/except para validação de preço foram centralizados em funções exclusivas. Com isso, funções como cadastrar_produto() e registrar_venda() reduziram significativamente seu tamanho e complexidade, tornando o código modular, legível e mais simples de manter no futuro.
+
+
+
+Checklist de Verificação
+
+
+    [x] Reaproveitei a solução de formatar_produto().
+
+    [x] Localizei a repetição da busca de produtos.
+
+    [x] Criei buscar_produto().
+
+    [x] Substituí a busca repetida em pelo menos três funções.
+
+    [x] Encontrei uma terceira oportunidade de reorganização.
+
+    [x] Criei ou apliquei uma nova função para essa tarefa.
+
+    [x] Revisei se cada função criada tem uma responsabilidade clara.
+
+    [x] Não criei uma nova opção no menu.
+
+    [x] Não alterei a finalidade das funções existentes.
+
+
+
+Código Python Completo e Refatorado (papelaria_refatorado.py)
+
+Python
+
+import os
+
+# ==========================================
+# FUNÇÕES DE SUPORTE E FORMATACÃO (REFATORADAS)
+# ==========================================
+
+def formatar_produto(nome, preco):
+    """Retorna a representação formatada de um produto."""
+    return f"{nome:<12} ........ R$ {preco:.2f}"
+
+
+def buscar_produto(produtos, nome):
+    """Localiza e retorna um produto pelo nome sem diferenciar maiúsculas/minúsculas."""
+    for prod in produtos:
+        nome_prod = prod[0] if isinstance(prod, (list, tuple)) else prod
+        if nome_prod.lower() == nome.lower():
+            return prod
+    return None
+
+
+def ler_preco_valido(mensagem):
+    """Lê e valida um valor numérico decimal maior que zero."""
+    while True:
+        try:
+            preco = float(input(mensagem))
+            if preco > 0:
+                return preco
+            print("Preço inválido! O valor deve ser maior que zero.")
+        except ValueError:
+            print("Entrada inválida! Digite apenas números.")
+
+
+# ==========================================
+# PERSISTÊNCIA EM ARQUIVO
+# ==========================================
+
+def salvar_vendas(vendas):
+    with open("vendas.csv", "w", encoding="utf-8") as arquivo:
+        for item in vendas:
+            arquivo.write(f"{item[0]};{item[1]};{item[2]}\n")
+
+
+def carregar_vendas():
+    vendas = []
+    if os.path.exists("vendas.csv"):
+        with open("vendas.csv", "r", encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                linha = linha.strip()
+                if linha:
+                    partes = linha.split(";")
+                    if len(partes) == 3:
+                        vendas.append([partes[0], float(partes[1]), partes[2]])
+    else:
+        vendas = [
+            ["Caderno", 14.0, "01/10/2026"],
+            ["Caneta", 20.0, "02/10/2026"],
+            ["Mochila", 40.0, "03/10/2026"],
+            ["Borracha", 4.5, "04/10/2026"],
+        ]
+        salvar_vendas(vendas)
+    return vendas
+
+
+# ==========================================
+# OPERAÇÕES DO SISTEMA
+# ==========================================
+
+def cadastrar_produto(produtos):
+    print("\n--- CADASTRO DE PRODUTO ---")
+    nome = input("Nome do produto: ").strip()
+
+    # Refatoração: Uso da função buscar_produto()
+    if buscar_produto(produtos, nome) is not None:
+        print("Erro: Já existe um produto cadastrado com esse nome!")
+        return
+
+    # Refatoração: Uso da função ler_preco_valido()
+    preco = ler_preco_valido("Preço do produto (R$): ")
+    produtos.append((nome, preco))
+    print(f"Produto '{nome}' cadastrado com sucesso!")
+
+
+def consultar_produto(produtos):
+    print("\n--- CONSULTA DE PRODUTO ---")
+    if not produtos:
+        print("Nenhum produto cadastrado.")
+        return
+
+    nome_busca = input("Digite o nome do produto: ").strip()
+    
+    # Refatoração: Uso da função buscar_produto()
+    produto_encontrado = buscar_produto(produtos, nome_busca)
+
+    if produto_encontrado:
+        # Refatoração: Uso da função formatar_produto()
+        print("\nProduto encontrado:")
+        print(formatar_produto(produto_encontrado[0], produto_encontrado[1]))
+    else:
+        print("Produto não encontrado.")
+
+
+def listar_produtos(produtos):
+    if not produtos:
+        print("\nNenhum produto cadastrado.")
+        return
+
+    produtos_ordenados = sorted(produtos, key=lambda p: p[0].lower())
+    print("\n=== Produtos cadastrados ===")
+    
+    # Refatoração: Uso da função formatar_produto()
+    for idx, (nome, preco) in enumerate(produtos_ordenados, start=1):
+        print(f"{idx}. {formatar_produto(nome, preco)}")
+
+    print(f"\nTotal de produtos: {len(produtos)}")
+
+
+def registrar_venda(produtos, vendas):
+    print("\n--- REGISTRAR VENDA ---")
+    nome_prod = input("Digite o nome do produto: ").strip()
+
+    # Refatoração: Uso da função buscar_produto()
+    produto_cadastrado = buscar_produto(produtos, nome_prod)
+    if not produto_cadastrado:
+        print(f"Erro: O produto '{nome_prod}' não está cadastrado no catálogo!")
+        return
+
+    nome_correto = produto_cadastrado[0]
+
+    try:
+        quantidade = float(input("Digite a quantidade vendida: "))
+        if quantidade <= 0:
+            print("Erro: A quantidade deve ser maior que zero!")
+            return
+    except ValueError:
+        print("Erro: Digite apenas números para a quantidade.")
+        return
+
+    data = input("Digite a data da venda (DD/MM/AAAA): ").strip()
+    if not data:
+        print("Erro: Data inválida!")
+        return
+
+    vendas.append([nome_correto, quantidade, data])
+    salvar_vendas(vendas)
+    print(f"Venda de '{nome_correto}' registrada com sucesso!")
+
+
+def cancelar_venda(vendas):
+    print("\n--- CANCELAR VENDA ---")
+    if not vendas:
+        print("Nenhuma venda registrada para cancelar.")
+        return
+
+    print("Vendas registradas:")
+    for idx, item in enumerate(vendas, start=1):
+        print(f"{idx}. Produto: {item[0]} | Qtd: {item[1]} | Data: {item[2]}")
+
+    try:
+        escolha = int(input("\nDigite o número da venda que deseja cancelar: "))
+        if 1 <= escolha <= len(vendas):
+            venda_removida = vendas.pop(escolha - 1)
+            salvar_vendas(vendas)
+            print(f"Venda nº {escolha} ({venda_removida[0]}) cancelada com sucesso!")
+        else:
+            print("Erro: Número de registro inexistente!")
+    except ValueError:
+        print("Erro: Digite um número válido.")
+
+
+# ==========================================
+# FLUXO PRINCIPAL
+# ==========================================
+
+def main():
+    produtos = [
+        ("Caderno", 18.90),
+        ("Caneta", 2.50),
+        ("Mochila", 120.00),
+        ("Borracha", 3.00),
+    ]
+
+    vendas = carregar_vendas()
+
+    continuar = True
+    while continuar:
+        print("\n================================")
+        print("     PAPELARIA PONTO CERTO      ")
+        print("================================")
+        print("1 - Cadastrar produto")
+        print("2 - Consultar produto")
+        print("3 - Listar produtos")
+        print("4 - Registrar venda")
+        print("5 - Cancelar venda")
+        print("0 - Sair")
+        print("================================")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            cadastrar_produto(produtos)
+        elif opcao == "2":
+            consultar_produto(produtos)
+        elif opcao == "3":
+            listar_produtos(produtos)
+        elif opcao == "4":
+            registrar_venda(produtos, vendas)
+        elif opcao == "5":
+            cancelar_venda(vendas)
+        elif opcao == "0":
+            print("\nEncerrando o sistema. Até logo!")
+            continuar = False
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+if __name__ == "__main__":
+    main()

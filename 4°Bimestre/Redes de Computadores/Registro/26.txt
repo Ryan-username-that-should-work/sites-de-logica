@@ -1,0 +1,83 @@
+26
+Configurando Publicação e Cache com CloudFront na RetailGo
+1. Identificando as Origens da Distribuição
+
+    Origem 1: retailgo-static-prod.s3.amazonaws.com (S3 Bucket)
+
+        Tipo: Amazon S3
+
+        Conteúdo atendido: Assets estáticos (/static — CSS, JS, fontes)
+
+    Origem 2: retailgo-images-prod.s3.amazonaws.com (S3 Bucket)
+
+        Tipo: Amazon S3
+
+        Conteúdo atendido: Imagens de produto (/images — JPG, WebP)
+
+    Origem 3: Application Load Balancer (ALB / EC2)
+
+        Tipo: HTTP Custom Origin (ALB/EC2)
+
+        Conteúdo atendido: API de catálogo (/api/catalog), Check-out e área do cliente (/checkout, /minha-conta)
+
+2. Definindo o Comportamento de Cache
+
+    Tipo 1 – Assets estáticos (/static)
+
+
+        Cache: Longo (ex.: 1 ano / TTL padrão alto).
+
+        Justificativa: Como os arquivos são versionados pelo build (ex.: app.v3.2.min.js), eles são imutáveis. Um cache longo garante taxa de acerto alta sem risco de entregar arquivos desatualizados.
+
+    Tipo 2 – Imagens de produto (/images)
+
+
+        Cache: Curto / Médio (com validação baseada em eTags ou revalidação periódica).
+
+        Justificativa: As imagens podem ser atualizadas ao modificar produtos. Um tempo de cache intermediário equilibra desempenho com a garantia de atualização visual para o consumidor.
+
+    Tipo 3 – API de catálogo (/api/catalog)
+
+
+        Cache: Curto (ex.: poucos segundos ou minutos, com repasse de Query Strings/Headers).
+
+        Justificativa: Retorna dados dinâmicos de produtos e preços que mudam com frequência. O cache curto alivia a carga do backend durante picos sem entregar informações defasadas.
+
+    Tipo 4 – Check-out e área do cliente (/checkout e /minha-conta)
+
+
+        Cache: Desabilitado (TTL = 0 / Pass-through).
+
+        Justificativa: Trata-se de dados sensíveis de pagamento, sessão individual e autenticação. Nunca devem ser armazenados em cache para evitar vazamento de dados entre usuários e inconsistências transacionais.
+
+3. Publicando o Site Estático
+
+    Fluxo do envio até a entrega:
+
+        Os novos arquivos (app.v4.0.js, estilos.v4.0.css, logo.webp) são enviados ao bucket S3 retailgo-static-prod.
+
+        Quando o usuário acessa o site, a requisição HTTP vai para o Edge Location (PoP) do CloudFront mais próximo geograficamente.
+
+        No primeiro acesso (Cache Miss), o CloudFront busca os arquivos no S3 (origem), armazena uma cópia no PoP local e entrega ao usuário.
+
+        Nas requisições seguintes (Cache Hit), o PoP entrega os arquivos diretamente da sua memória/disco, sem consultar o S3.
+
+    Redução de acessos à origem: Como as requisições subsequentes são resolvidas na borda (Edge), a quantidade de chamadas ao bucket S3 cai drasticamente, economizando custos de transferência de dados e processamento no S3.
+
+    Vantagem dos arquivos versionados: Como os nomes trocam a cada versão (v3.2 para v4.0), o CloudFront interpreta o novo arquivo como uma URL inédita e busca a nova versão imediatamente na origem. Isso elimina a necessidade de executar invalidações manuais no cache (Invalidations), reduzindo custos e riscos de propagação.
+
+4. Analisando TTFB (Time to First Byte)
+
+    O que o TTFB representa: É o tempo (em milissegundos) entre o envio da requisição pelo navegador e o recebimento do primeiro byte da resposta do servidor.
+
+    Por que o valor diminuiu (620 ms → 95 ms): O conteúdo passou a ser entregue diretamente do PoP da CDN mais próximo fisicamente do usuário final, reduzindo a latência da rede (RTT - Round Trip Time) e a necessidade de processamento no servidor de origem.
+
+    Característica que mais contribuiu: A distribuição geográfica global dos Edge Locations (PoPs) e o Caching de Borda, que aproximam o conteúdo do cliente.
+
+5. Observando Cache-Hit Ratio
+
+    Conteúdo melhor aproveitado: Os Assets estáticos (99% de acerto).
+
+    Por que assets têm maior cache-hit ratio: São arquivos imutáveis e idênticos para todos os usuários da plataforma, permitindo longos períodos de armazenamento no cache do PoP sem invalidações.
+
+    Por que a API tende a ter menor cache-hit ratio: Requisições de API contêm parâmetros de busca dinâmicos, filtros de busca, cabeçalhos específicos e dados que mudam frequentemente no banco de dados, resultando em mais Cache Misses e atualizações constantes.

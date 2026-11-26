@@ -1,0 +1,7 @@
+25
+№	Linha de Log / Mensagem	Tipo (evento / erro / auditoria)	Severidade (INFO / WARN / ERROR)	Justificativa
+1	[10:15:02] Usuário 'admin' realizou login com sucesso.	Auditoria	INFO	Registra uma ação de identificação/acesso realizada por um usuário para fins de rastreabilidade.
+2	[10:18:45] Uso de memória atingiu 88% do limite recomendado.	Evento	WARN	Alerta sobre uma condição de risco que ainda não parou o sistema, mas exige atenção preventiva.
+3	[10:21:10] Falha ao conectar ao banco de dados: Connection Refused.	Erro	ERROR	Indica uma falha crítica que impediu a execução normal de uma operação do sistema.
+4	[10:25:00] Serviço 'payment-gateway' reiniciado com sucesso.	Evento	INFO	Registra uma mudança de estado operacional normal no ciclo de vida do sistema.
+5	[10:30:12] Tentativa de acesso negada ao recurso '/api/v1/admin' (IP: 192.168.1.50).	Auditoria	WARN	Registra uma violação de permissão de segurança que precisa ser auditada contra possíveis ataques.

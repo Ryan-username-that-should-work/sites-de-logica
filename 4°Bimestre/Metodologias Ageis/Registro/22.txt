@@ -1,0 +1,54 @@
+22
+Etapa 1 – Entendendo a Arquitetura
+
+    Módulo que deve ser criado primeiro: Módulo de rede.
+
+    Justificativa: A infraestrutura de rede (VPC, sub-redes, tabelas de roteamento) é a base onde todos os outros serviços serão alocados. Sem as sub-redes e grupos de segurança definidos, os módulos de banco de dados, computação e balanceamento de carga não têm onde ser implantados nem como se comunicar.
+
+Etapa 2 – Conectando os Módulos
+Preenchimento do fluxo:
+
+    rede → banco → compute → alb
+
+
+Respostas:
+
+    Quem depende da rede? Os módulos compute, alb e banco (todos os demais módulos).
+
+    Quem depende do compute? O módulo alb (Application Load Balancer), pois necessita dos servidores/instâncias de computação para direcionar o tráfego de entrada.
+
+Etapa 3 – Integração no main.tf
+Terraform
+
+module "rede" {
+  source = "./modules/rede"
+}
+
+module "compute" {
+  source    = "./modules/compute"
+  subnet_id = module.rede.subnet_id
+}
+
+module "alb" {
+  source = "./modules/alb"
+  target = module.compute.instance_id
+}
+
+Etapa 4 – Execução
+
+    Qual comando executa tudo?
+    terraform apply (ou terraform apply -auto-approve).
+
+    O que você espera que aconteça?
+    O Terraform irá ler as dependências entre os módulos através das variáveis referenciadas, montará o gráfico de execução no formato correto e criará os recursos na ordem declarada (rede $\rightarrow$ banco $\rightarrow$ computação $\rightarrow$ balanceador de carga), salvando o estado ao final.
+
+Etapa 5 – Reflexão e Registro
+
+    O que acontece se um módulo falhar?
+    O Terraform interrompe o processo de implantação imediatamente. Os recursos criados pelos módulos anteriores até aquele ponto ficam salvos no arquivo de estado (terraform.tfstate), enquanto os módulos dependentes que viriam a seguir não chegam a ser executados.
+
+    Qual é a vantagem de dividir em módulos?
+    Permite reuso de código, facilita a manutenção, reduz a duplicação, melhora a segurança e permite organizar a infraestrutura de forma padronizada e legível.
+
+    O que seria difícil sem essa organização?
+    Gerenciar centenas de linhas de código em um único arquivo de configuração gigante (monolítico), gerenciar dependências manuais, aplicar mudanças sem risco de impactar partes não relacionadas do sistema e replicar o ambiente para Desenvolvimento, Homologação e Produção.

@@ -1,0 +1,35 @@
+23
+Teste de Carga e Análise de Métricas: O Sistema Aguenta?
+Parte 1: O Contexto
+Qual dessas métricas está mais diretamente relacionada à experiência do usuário? Por quê?
+
+    O TTFB (Time to First Byte). Essa métrica mede diretamente a percepção de velocidade e responsividade do sistema pelo usuário. Quanto maior o TTFB, mais tempo a tela do aluno fica congelada aguardando o início do carregamento da prova, impactando negativamente a experiência, podendo gerar ansiedade ou sensação de que a aplicação travou.
+
+Parte 2: Analisando o Teste de Carga
+
+    Em que momento o sistema começa a apresentar degradação perceptível para o usuário? Qual métrica sinaliza isso primeiro?
+
+        A degradação perceptível começa nos 200 usuários simultâneos. A métrica que sinaliza isso primeiro é o TTFB, que salta de 0,35s (em 150 usuários) para 0,72s (mais que o dobro), acompanhado do surgimento da primeira taxa de erros (1%).
+
+    Em ponto você identifica o colapso do sistema? O que acontece com o throughput nesse momento?
+
+        O colapso do sistema ocorre a partir de 350 a 400 usuários simultâneos. Nos 350 usuários, o throughput estagna/começa a cair (247 req/s) e a taxa de erros dispara para 12% com TTFB de 2,90s. Em 400 usuários, o sistema entra em degradação severa: o throughput despenca para 198 req/s, o TTFB chega a 4,30s e a taxa de erros atinge 34% (o sistema passa a rejeitar mais de 1/3 das requisições).
+
+    Qual é a capacidade máxima sustentável do sistema? Ou seja, até quantos usuários o sistema ainda mantém uma boa experiência?
+
+        A capacidade máxima sustentável é de 150 usuários simultâneos. Nesse ponto, o TTFB permanece em ótimos 0,35s, a taxa de erros é de 0% e o throughput cresce de forma linear proporcional aos acessos (143 req/s).
+
+Parte 3: Diagnóstico e Ação
+
+    Principal problema identificado: Gargalo de recursos no servidor da aplicação e/ou banco de dados (esgotamento de CPU/memória ou limite de conexões/threads). Quando a demanda ultrapassa 150 a 200 usuários, o servidor não consegue processar novas requisições na mesma velocidade, gerando filas de espera (alta no TTFB), rejeição de tráfego e perda de capacidade de processamento (queda no throughput e alta taxa de erros).
+
+    Ação proposta: Implementar escalamento horizontal (Scale Out) na camada de aplicação gerenciado por um Load Balancer, além de otimizar consultas ao banco de dados e aplicar caching para a funcionalidade de provas.
+
+    Justificativa com base nos dados: Os dados mostram que o servidor único atinge seu limite de saturação por volta de 250 requisições/segundo. Distribuir a carga entre múltiplas instâncias permitirá atender a demanda de usuários sem degradar o TTFB ou gerar erros de timeout.
+
+Parte 4: Conectando com o Sistema
+Como auto-scale e load balancer poderiam ajudar esse sistema a lidar melhor com o aumento de usuários?
+
+        Load Balancer (Balanceador de Carga): Distribui o tráfego dos alunos de forma uniforme entre múltiplos servidores de aplicação em execução. Isso evita que um único servidor fique sobrecarregado com milhares de requisições simultâneas durante a prova ao vivo.
+
+        Auto-Scale (Escalamento Automático): Monitora métricas de desempenho (como uso de CPU ou latência/TTFB). Quando a carga de alunos aumenta (ex.: ao atingir 150 usuários por instância), o Auto-Scale provisiona automaticamente novos servidores para absorver o tráfego. Quando a prova termina e o tráfego reduz, ele desliga os servidores excedentes, reduzindo custos operacionais.

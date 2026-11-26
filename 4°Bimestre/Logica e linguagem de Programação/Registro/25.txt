@@ -1,0 +1,171 @@
+25
+Python
+
+import os
+
+
+def salvar_vendas(vendas):
+    """Grava o histórico de vendas no arquivo vendas.csv."""
+    with open("vendas.csv", "w", encoding="utf-8") as arquivo:
+        for item in vendas:
+            arquivo.write(f"{item[0]};{item[1]};{item[2]}\n")
+
+
+def carregar_vendas():
+    """Lê o arquivo vendas.csv se existir; caso contrário, cria a lista base e o arquivo."""
+    vendas = []
+    if os.path.exists("vendas.csv"):
+        with open("vendas.csv", "r", encoding="utf-8") as arquivo:
+            for linha in arquivo:
+                linha = linha.strip()
+                if linha:
+                    partes = linha.split(";")
+                    if len(partes) == 3:
+                        produto = partes[0]
+                        quantidade = float(partes[1])
+                        data = partes[2]
+                        vendas.append([produto, quantidade, data])
+    else:
+        # Histórico inicial padrão caso o arquivo não exista
+        vendas = [
+            ["Caderno", 14.0, "01/10/2026"],
+            ["Caneta", 20.0, "02/10/2026"],
+            ["Mochila", 40.0, "03/10/2026"],
+            ["Borracha", 4.5, "04/10/2026"],
+        ]
+        salvar_vendas(vendas)
+
+    return vendas
+
+
+def registrar_venda(produtos, vendas):
+    """Registra uma nova venda validando existência do produto e quantidade."""
+    print("\n--- REGISTRAR VENDA ---")
+    nome_prod = input("Digite o nome do produto: ").strip()
+
+    # Validação 1: Produto precisa existir no catálogo
+    produto_encontrado = False
+    for p in produtos:
+        nome_p = p[0] if isinstance(p, (list, tuple)) else p
+        if nome_p.lower() == nome_prod.lower():
+            produto_encontrado = True
+            nome_prod = nome_p  # Mantém a grafia padrão cadastrada
+            break
+
+    if not produto_encontrado:
+        print(f"Erro: O produto '{nome_prod}' não está cadastrado no catálogo!")
+        return
+
+    # Validação 2: Quantidade precisa ser numérica e maior que zero
+    try:
+        quantidade = float(input("Digite a quantidade vendida: "))
+        if quantidade <= 0:
+            print("Erro: A quantidade deve ser maior que zero!")
+            return
+    except ValueError:
+        print("Erro: Quantidade inválida! Digite apenas valores numéricos.")
+        return
+
+    data = input("Digite a data da venda (DD/MM/AAAA): ").strip()
+    if not data:
+        print("Erro: A data da venda não pode ficar em branco!")
+        return
+
+    # Atualização da memória e do arquivo CSV
+    vendas.append([nome_prod, quantidade, data])
+    salvar_vendas(vendas)
+    print(f"Venda de '{nome_prod}' registrada com sucesso!")
+
+
+def cancelar_venda(vendas):
+    """Permite cancelar um lançamento de venda pelo número de registro exibido."""
+    print("\n--- CANCELAR VENDA ---")
+
+    # Validação 1: Lista vazia
+    if not vendas:
+        print("Nenhuma venda registrada para cancelar.")
+        return
+
+    print("Vendas registradas:")
+    for idx, item in enumerate(vendas, start=1):
+        print(f"{idx}. Produto: {item[0]} | Qtd: {item[1]} | Data: {item[2]}")
+
+    # Validação 2: Índice válido
+    try:
+        escolha = int(input("\nDigite o número da venda que deseja cancelar: "))
+        if 1 <= escolha <= len(vendas):
+            venda_removida = vendas.pop(escolha - 1)
+            salvar_vendas(vendas)
+            print(
+                f"Venda nº {escolha} ({venda_removida[0]}) "
+                f"cancelada com sucesso!"
+            )
+        else:
+            print("Erro: Número de registro inexistente!")
+    except ValueError:
+        print("Erro: Digite apenas o número correspondente à venda.")
+
+
+def listar_vendas(vendas):
+    """Exibe no console todas as vendas registradas."""
+    print("\n=== HISTÓRICO DE VENDAS ===")
+    if not vendas:
+        print("Nenhuma venda cadastrada.")
+        return
+
+    for idx, item in enumerate(vendas, start=1):
+        print(f"{idx}. {item[0]:<12} | Qtd: {item[1]:<5.1f} | Data: {item[2]}")
+
+
+def main():
+    # Catálogo de produtos cadastrados (nome, preço)
+    produtos = [
+        ("Caderno", 18.90),
+        ("Caneta", 2.50),
+        ("Mochila", 120.00),
+        ("Borracha", 3.00),
+    ]
+
+    # Carrega histórico persistente do arquivo vendas.csv na abertura do sistema
+    vendas = carregar_vendas()
+
+    continuar = True
+    while continuar:
+        print("\n================================")
+        print("     PAPELARIA PONTO CERTO      ")
+        print("================================")
+        print("1 - Consultar histórico de vendas")
+        print("2 - Registrar nova venda")
+        print("3 - Cancelar uma venda")
+        print("0 - Sair")
+        print("================================")
+
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            listar_vendas(vendas)
+        elif opcao == "2":
+            registrar_venda(produtos, vendas)
+        elif opcao == "3":
+            cancelar_venda(vendas)
+        elif opcao == "0":
+            print("\nEncerrando o sistema. Até logo!")
+            continuar = False
+        else:
+            print("Opção inválida. Tente novamente.")
+
+
+if __name__ == "__main__":
+    main()
+
+Verificação do Cumprimento dos Requisitos do Roteiro
+
+    salvar_vendas(vendas): Grava todas as linhas no formato produto;quantidade;data dentro de vendas.csv.
+
+    carregar_vendas(): Abre e lê vendas.csv ao iniciar a aplicação. Se o arquivo não existir, monta o histórico padrão e o grava em disco.
+
+    registrar_venda(produtos, vendas): Valida se o produto existe no catálogo, se a quantidade informada é um número positivo e salva as alterações em arquivo imediatamente após o registro.
+
+    cancelar_venda(vendas): Exibe as vendas com numeração, verifica se a lista está vazia, descarta o registro selecionado e regrava vendas.csv.
+
+    Persistência de Dados: Qualquer inclusão ou remoção feita permanece registrada mesmo após fechar e reabrir o programa.
