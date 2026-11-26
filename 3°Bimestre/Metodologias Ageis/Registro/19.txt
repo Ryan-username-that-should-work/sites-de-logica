@@ -1,0 +1,8 @@
+19
+| Tarefa                       | T-Shirt size | Story points |
+| ---------------------------- | ----------------- | ------- |
+| Tela de Login                | S                 | 2       |           
+| Listagem de Pedidos (Âncora) | XS                | 1       |           
+| Cadastro de Endereço         | M                 | 3       |          
+| Rastreamento em Tempo Real   | XL                | 13      |          
+| Sistema de Pagamento         | L                 | 8       |          

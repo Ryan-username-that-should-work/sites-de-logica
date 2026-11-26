@@ -1,0 +1,10 @@
+15
+Inversão ou mau contato dos pares nos conectores RJ-45 (crimpagem incorreta fora
+do padrão T568A ou T568B).
+
+Causa perda de pacotes, interferência eletromagnética (crescimento de crosstalk)
+e instabilidade na transmissão de dados.
+
+Recrimpar os conectores seguindo rigidamente o padrão T568A ou T568B utilizando
+um alicate adequado e testar com um testador de cabo de rede antes da instalação
+definitiva.

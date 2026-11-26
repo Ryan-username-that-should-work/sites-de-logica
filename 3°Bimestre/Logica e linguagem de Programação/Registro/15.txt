@@ -1,0 +1,27 @@
+15
+Para evitar acessar posições inválidas.
+
+Código Python:
+```python
+qtd = int(input("Quantidade de notas: "))
+notas = []
+
+for i in range(qtd):
+    nota = float(input(f"Nota {i+1}: "))
+    notas.append(nota)
+
+soma = 0
+for n in notas:
+    soma += n
+
+media = soma / qtd
+print(f"Média: {media:.2f}")
+
+if media >= 7:
+    print("Desempenho satisfatório")
+else:
+    print("Desempenho insatisfatório")
+```
+
+Explicação:
+O sistema solicita a quantidade de alunos, utiliza um laço `for` com `append` para preencher a lista de notas e outro laço para somar os valores. A média é obtida pela divisão da soma pelo total de notas, e uma estrutura condicional `if/else` define a classificação final.

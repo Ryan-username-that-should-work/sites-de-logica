@@ -1,0 +1,19 @@
+15
+Etapa 1:
+ - Objetivo inicial: Registrar matérias e tarefas de estudo. 
+ - Requisitos incertos: Mudam conforme o comportamento e a necessidade real dos estudantes.
+ - Mudanças: Inclusão de lembretes, gráficos e integração com calendários. 
+
+Etapa 2:
+ - Versão 1: Cadastro básico de matérias e tarefas. 
+ - Versão 2: Adição de lembretes e notificações automáticas. - Versão 3: Gráficos de desempenho e integração com calendário.
+
+Etapa 3:
+ - Feedback: O uso real aponta falhas e desejos, direcionando novas prioridades.   - Ajustes: Requisitos são reescritos conforme a aceitação do público.
+ - Adaptação: Permite correções e entregas rápidas em ambientes dinâmicos. 
+
+Etapa 4:
+ - Ciclos: As fases de requisitos, projeto, implementação e testes ocorrem repetidamente a cada nova versão, e não em formato linear rígido. 
+
+Etapa 5:
+ - Justificativa: Modelos incrementais e evolutivos evitam retrabalho e entregam valor antecipado, adaptando-se melhor a projetos inovadores e incertos.

@@ -1,0 +1,6 @@
+18
+Evidência comprovada: Porta de origem alta e efêmera (ex: maior que 1024) para identificar unicamente a sessão no cliente; porta de destino 80 padrão e conhecida para serviços HTTP no servidor.
+
+
+O aperto de mão: Sim, as flags SYN e ACK correspondem a bits específicos (ligados como 1) no cabeçalho TCP.
+Segurança de tráfego: O HTTP trafega dados em texto plano, vulneráveis a interceptação; o HTTPS utiliza criptografia (TLS) para proteger dados sensíveis.

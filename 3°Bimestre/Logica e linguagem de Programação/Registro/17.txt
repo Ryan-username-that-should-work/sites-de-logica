@@ -1,0 +1,4 @@
+17
+1. Entender a lógica e a organização adotada por outra pessoa, devido a diferentes formas de nomear variáveis e estruturar o código.
+2. Evita resistências, promove o diálogo colaborativo e estimula o colega a compreender o motivo da alteração, melhorando a qualidade do código em equipe.
+3. Adotar nomes mais descritivos para as funções e parâmetros, o que tornou o código mais legível e facilitou a manutenção e modularização.

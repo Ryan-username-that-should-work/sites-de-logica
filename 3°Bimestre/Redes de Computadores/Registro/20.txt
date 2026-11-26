@@ -1,0 +1,18 @@
+20
+1. Tempo de download (Considerando 200 Mbps = 25 MB/s):
+- VM-01 (80 GB = 81920 MB): 81920 / 25 = 3276 s ≈ 54,6 min. Atende ao RTO de 2h.
+- VM-02 (25 GB = 25600 MB): 25600 / 25 = 1024 s ≈ 17 min. Atende ao RTO de 1h.
+- VM-03 (120 GB = 122880 MB): 122880 / 25 = 4915 s ≈ 81,9 min (1h22m). Não atende ao RTO de 4h considerando margens de boot e configuração, mas o download puro é inferior. Se considerarmos overheads, o tempo total pode estourar, exigindo replicação contínua.
+
+2. Estratégias para a VM-02:
+- Utilizar replicação síncrona/assíncrona baseada em storage ou snapshots incrementais contínuos (Warm Standby).
+- Manter uma instância pré-aquecida (Warm Standby) na nuvem sincronizada em tempo real para acionamento imediato (failover instantâneo).
+
+3. Checklist pós-restore para a VM-01:
+- Validação do serviço de streaming e gravação de câmeras rodando.
+- Verificação de integridade dos diretórios de armazenamento de vídeo.
+- Teste de conectividade com as câmeras físicas e clientes de visualização.
+
+4. Cuidados para o ambiente de teste:
+- Isolar o ambiente utilizando uma rede virtual de testes (VLAN/Sandbox isolada sem gateway para a internet).
+- Alterar os endereços IP e nomes de host (FQDN) das VMs restauradas para evitar conflitos de IP duplicado e colisões de nomes na rede de produção.

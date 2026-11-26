@@ -1,0 +1,30 @@
+16
+Etapa 1:
+  - Problema: Dificuldade na organização e controle de horários de estudos de
+    estudantes.
+  - Usuários: Alunos do ensino médio.
+  - Relevância: Evita acúmulo de tarefas e melhora o desempenho acadêmico.
+
+Etapa 2:
+  - Funcionalidades: Cadastro de tarefas, lembretes, gráficos de progresso e
+    fórum de dúvidas.
+  - Seleção inicial: Cadastro de tarefas e lembretes básicos.
+
+Etapa 3:
+  - Priorização: Funcionalidades essenciais de registro vieram primeiro;
+    gráficos e fóruns ficaram para depois por exigirem mais tempo.
+  - Decisão: Foco no valor imediato para o usuário.
+
+Etapa 4:
+  - Sprint Zero: Estruturação das telas iniciais de login e inserção de tarefas.
+  - Distribuição: Tarefas divididas por módulos entre os integrantes.
+  - Dúvidas: Definição exata da interface visual.
+
+Etapa 5:
+  - Representação: Desenho em papel de telas wireframe focadas na simplicidade
+    de uso.
+
+Etapa 6:
+
+  - Reflexão: O trabalho colaborativo facilitou o alinhamento; decisões por
+    consenso ágil; melhorias na comunicação para próximas iterações.

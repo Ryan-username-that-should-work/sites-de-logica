@@ -1,0 +1,13 @@
+17
+Cenário A:
+3 roteadores. Cada roteador precisa conhecer as outras 2 redes locais.
+Fórmula: N * (N - 1)
+Cálculo: 3 * (3 - 1) = 3 * 2 = 6 rotas estáticas totais.
+
+Cenário B:
+10 roteadores.
+Fórmula: N * (N - 1)
+Cálculo: 10 * (10 - 1) = 10 * 9 = 90 rotas estáticas totais.
+
+Reflexão:
+O dimensionamento manual de 90 rotas estáticas torna-se inviável e propenso a erros humanos. A adoção do RIPv2 automatiza a troca de informações de roteamento, garantindo escalabilidade, tolerância a falhas e sustentabilidade operacional.

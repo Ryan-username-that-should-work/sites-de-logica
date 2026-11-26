@@ -1,0 +1,25 @@
+16
+Etapa 1:
+Linhas: 3
+Colunas: 3
+
+Etapa 2:
+V0: 1200+1500+1100 = 3800
+V1: 1000+1300+1400 = 3700
+V2: 900+1700+1600 = 4200
+
+Etapa 3:
+M0: 1200+1000+900 = 3100
+M1: 1500+1300+1700 = 4500
+M2: 1100+1400+1600 = 4100
+
+Etapa 4:
+Total Geral: 3800 + 3700 + 4200 = 11700
+
+Etapa 5:
+Melhor vendedor: Vendedor 2 (4200)
+
+Etapa 6:
+Laços aninhados: Um percorre linhas e o interno colunas.
+Controle de índices: Uso de variáveis iterativas para acessar matriz[i][j].
+Resultado: Vendedor 2 vendeu mais (4200).

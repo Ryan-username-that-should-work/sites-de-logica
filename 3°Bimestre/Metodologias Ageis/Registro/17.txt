@@ -1,0 +1,12 @@
+17
+1.  Políticas explícitas:
+  - Testes unitários 100% aprovados.
+  - Code review assinado por um colega.
+
+2.  Classes de serviço:
+  - Urgente (Correção de falhas críticas).
+  - Padrão (Demandas planejadas da sprint).
+  - Intangível (Melhorias e refatorações).
+
+3.  Lead time: Impedem o retorno de tarefas e evitam interrupções por falsas
+    urgências, tornando o fluxo contínuo e previsível.

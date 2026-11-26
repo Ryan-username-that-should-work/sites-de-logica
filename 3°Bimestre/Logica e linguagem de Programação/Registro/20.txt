@@ -1,0 +1,30 @@
+20
+Questão 1a:
+5 campos. 
+1: ”Silva
+2: João”
+3: Tecnologia
+4: 8500.00
+5: 3
+
+Questão 1b:
+O split divide a string em qualquer vírgula, sem respeitar aspas, quebrando nomes compostos.
+
+Questão 2a:
+Reconheceu as aspas e manteve o nome completo ("Silva, João") como um único campo.
+
+Questão 3a:
+Santos, Maria; Costa, Ana; Lima, Carlos.
+
+Questão 3b:
+Soma: 6200 + 7100 + 6500 = 19800. Média: 19800 / 3 = 6600.00. Cálculo: (6200+7100+6500)/3 = 6600.0
+
+Questão 4a:
+Garante a formatação correta, tratamento de caracteres especiais e escape automático de vírgulas e aspas.
+
+Questão 4b:
+Sim. O csv.writer() colocou aspas automaticamente ao redor dos campos que continham vírgulas.
+
+Avaliação e reflexão:
+Perda de dados reais, alteração indevida de registros oficiais e inconsistência de identidade.
+Utilizando `delimiter=';'` no parâmetro da função `csv.reader()`.

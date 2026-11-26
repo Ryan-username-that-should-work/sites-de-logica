@@ -1,0 +1,68 @@
+16
+REGISTRO ADIMINISTRAÇÃO
+
+Diagnóstico de danos:
+Devoluções, custos extras de frete, atrasos e perda de confiança dos clientes. Ações: Reter o caminhão na portaria e mobilizar a equipe para reetiquetagem imediata.
+
+Plano de ação imediata:
+
+    Comunicar o motorista para aguardar 30 minutos.
+
+    Dividir o grupo entre conferência de dados e aplicação de etiquetas.
+
+    Priorizar os pedidos por ordem de urgência.
+    Resposta: Para evitar prejuízo financeiro imediato e garantir a satisfação do cliente, demonstrando responsabilidade com o negócio.
+
+Decisão (Fator-surpresa):
+Escrever os endereços à mão de forma legível e anexar uma declaração de conteúdo para garantir o envio.
+
+Mensagem para o gerente:
+"Identificamos erro de etiquetagem em 50 pedidos premium. Retivemos o caminhão e corrigimos os endereços manualmente devido a falha no sistema. Todos os pedidos foram enviados com sucesso às 17h30."
+
+Reflexão sobre autonomia:
+O grupo buscou a solução imediata. O foco no problema atrasaria o envio; a proatividade garantiu a entrega, revelando capacidade de autogestão e compromisso com resultados sob pressão.
+
+REGISTRO SAUDE
+
+Diagnóstico de danos:
+Consequências: tumulto, insatisfação dos pacientes, risco à imagem da clínica e sobrecarga da equipe. Ações: organizar fila de espera, oferecer suporte imediato e priorizar atendimentos.
+
+Plano de ação imediata:
+
+    Comunicar os pacientes sobre o erro e pedir desculpas.
+
+    Distribuir senhas por ordem de chegada ou urgência clínica.
+
+    Oferecer água ou acomodação para reduzir o estresse.
+    Resposta: Para evitar a perda de credibilidade da clínica e garantir a segurança/bem-estar dos pacientes.
+
+Decisão (Fator-surpresa):
+Priorizar casos de urgência através de triagem rápida e organizar o restante da fila manualmente por ordem de chegada.
+
+Mensagem para o gerente:
+"Houve erro no agendamento de 17h. Com o sistema fora do ar, organizamos a fila manualmente priorizando casos de urgência. A situação foi contornada e o atendimento seguiu com sucesso."
+
+Reflexão sobre autonomia:
+O grupo buscou solução imediata. Essa postura transformou um possível conflito em um atendimento resolutivo, revelando que a proatividade é a capacidade de assumir responsabilidade para manter o fluxo operacional sob pressão.
+REGISTRO TECNOLOGIA
+
+Diagnóstico de danos:
+Perda imediata de vendas, danos à reputação da marca e sobrecarga dos canais de atendimento. Ação: Notificar usuários via banner no app e iniciar triagem manual de erros.
+
+Plano de ação imediata:
+
+Publicar aviso de instabilidade técnica com previsão de retorno.
+
+Coletar dados dos clientes que falharam na compra para contato posterior.
+
+Verificar se o erro é em um método de pagamento específico para sugerir alternativas.
+Resposta: Para estancar a perda financeira e evitar que o suporte seja inundado por reclamações sem resposta.
+
+Decisão (Fator-surpresa):
+Comunicar os clientes oficialmente sobre a instabilidade e criar um formulário simples (solução alternativa) para capturar intenções de compra e garantir descontos futuros.
+
+Mensagem para o gerente:
+"Detectamos falha crítica no checkout às 17h. Com a técnica indisponível, notificamos os clientes e capturamos dados de vendas perdidas manualmente. O fluxo de reclamações foi controlado até a normalização."
+
+Reflexão sobre autonomia:
+O grupo buscou solução imediata. Isso evitou o caos no atendimento e manteve a confiança do cliente. Revela que proatividade é antecipar soluções e mitigar riscos mesmo sem comandos superiores.

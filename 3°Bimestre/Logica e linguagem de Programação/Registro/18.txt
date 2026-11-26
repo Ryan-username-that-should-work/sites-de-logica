@@ -1,0 +1,13 @@
+18
+Rastreamento lógico: O operador (=) sobrescreve o valor anterior da variável a
+cada iteração, fazendo com que o acumulador perca os dados das vendas passadas e
+guarde apenas o cálculo da última venda processada.
+
+Eficiência analítica: O Breakpoint e o Step Over permitem pausar a execução e
+inspecionar o estado exato das variáveis linha por linha em tempo de execução,
+sem a necessidade de modificar o código com impressões e poluí-lo.
+
+Maturidade profissional: O teste unitário aponta rapidamente que existe uma
+falha no resultado final, enquanto a ferramenta de depuração isola e identifica
+a linha exata da anomalia lógica, unindo validação externa e rastreio interno
+para um código seguro.
