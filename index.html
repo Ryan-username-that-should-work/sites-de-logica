@@ -71,6 +71,9 @@
     .product-info{padding:15px 3px 5px}
     .product-info h3{font-size:17px;line-height:1.3;margin:0 0 8px;overflow-wrap:anywhere}
     .product-info strong{font-size:18px;font-family:"Outfit",sans-serif}
+    .stock-line{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;color:var(--muted);font-size:12px}
+    .stock-edit{border:1px solid var(--line);background:var(--paper);border-radius:100px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--ink)}
+    .stock-edit:hover{border-color:var(--accent)}
     .empty-state{grid-column:1/-1;border:1px dashed #d9d7ce;border-radius:18px;background:#f5f3ed;padding:55px 20px;text-align:center}
     .empty-icon{width:54px;height:54px;border-radius:16px;background:white;display:grid;place-items:center;margin:0 auto 17px;color:var(--accent)}
     .empty-icon svg{width:25px;height:25px}
@@ -202,7 +205,7 @@
      </div>
      <button id="close-dialog" type="button" class="close-btn canva-button" aria-label="Sair do cadastro"><i data-lucide="x"></i></button>
     </div>
-    <p class="canva-text">Adicione qualquer tipo de produto à loja. Basta informar o nome e o preço.</p>
+    <p class="canva-text">Adicione qualquer tipo de produto à loja. Informe nome, preço e quantidade em estoque.</p>
     <form id="product-form" novalidate>
      <div class="field">
       <label for="product-name">Nome do produto</label><input id="product-name" class="canva-input" type="text" maxlength="100" required placeholder="Ex.: Luminária de mesa" aria-describedby="name-error"><small id="name-error" class="field-error" aria-live="polite"></small>
@@ -210,9 +213,33 @@
      <div class="field">
       <label for="product-price">Preço (R$)</label><input id="product-price" class="canva-input" type="text" inputmode="decimal" required placeholder="Ex.: 79,90" aria-describedby="price-hint price-error"><small id="price-hint">Informe um valor maior que zero, com até duas casas decimais.</small><small id="price-error" class="field-error" aria-live="polite"></small>
      </div>
+     <div class="field">
+      <label for="product-quantity">Quantidade em estoque</label><input id="product-quantity" class="canva-input" type="number" min="0" max="999999" step="1" required placeholder="Ex.: 12" aria-describedby="quantity-error"><small id="quantity-error" class="field-error" aria-live="polite"></small>
+     </div>
      <div id="form-message" class="message" role="status" aria-live="polite"></div>
      <div class="dialog-actions">
       <button id="exit-dialog" type="button" class="secondary-btn canva-button">Sair</button><button id="save-product" type="submit" class="primary-btn canva-button">Confirmar cadastro <i data-lucide="arrow-right"></i></button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div id="stock-overlay" class="overlay" aria-hidden="true">
+   <div class="dialog canva-panel" role="dialog" aria-modal="true" aria-labelledby="stock-title">
+    <div class="dialog-top">
+     <div>
+      <div class="eyebrow canva-tag">Controle de estoque</div>
+      <h2 id="stock-title">Atualizar quantidade</h2>
+     </div>
+     <button id="stock-close" type="button" class="close-btn canva-button" aria-label="Fechar atualização"><i data-lucide="x"></i></button>
+    </div>
+    <p id="stock-product" class="canva-text"></p>
+    <form id="stock-form" novalidate>
+     <div class="field">
+      <label for="stock-quantity">Nova quantidade</label><input id="stock-quantity" class="canva-input" type="number" min="0" max="999999" step="1" required aria-describedby="stock-error"><small id="stock-error" class="field-error" aria-live="polite"></small>
+     </div>
+     <div id="stock-message" class="message" role="status" aria-live="polite"></div>
+     <div class="dialog-actions">
+      <button id="stock-cancel" type="button" class="secondary-btn canva-button">Cancelar</button><button id="stock-save" type="submit" class="primary-btn canva-button">Salvar quantidade</button>
      </div>
     </form>
    </div>
@@ -246,7 +273,7 @@
       matches.forEach(record=>{
         const card=document.createElement('article');card.className='product-card canva-card';card.dataset.recordId=record.__backendId;
         const art=document.createElement('div');art.className='product-art';const letter=document.createElement('span');letter.textContent=String(record.name||'?').trim().charAt(0)||'?';art.append(letter);
-        const info=document.createElement('div');info.className='product-info';const name=document.createElement('h3');name.textContent=record.name;const price=document.createElement('strong');price.textContent=money.format(Number(record.price)||0);info.append(name,price);card.append(art,info);grid.append(card);
+        const info=document.createElement('div');info.className='product-info';const name=document.createElement('h3');name.textContent=record.name;const price=document.createElement('strong');price.textContent=money.format(Number(record.price)||0);const stock=document.createElement('div');stock.className='stock-line';const amount=document.createElement('span');amount.textContent=`Estoque: ${Number.isInteger(record.quantity)?record.quantity:0}`;const edit=document.createElement('button');edit.type='button';edit.className='stock-edit canva-button';edit.textContent='Atualizar quantidade';edit.addEventListener('click',()=>openStock(record.__backendId,edit));stock.append(amount,edit);info.append(name,price,stock);card.append(art,info);grid.append(card);
       });
     }
     function loadError(text){ready=false;clearTimeout(loadTimer);document.getElementById('result-count').textContent='Catálogo indisponível';grid.replaceChildren();empty('Não foi possível carregar',text);const retry=document.createElement('button');retry.type='button';retry.className='dark-btn canva-button';retry.textContent='Tentar novamente';retry.addEventListener('click',initialize);grid.querySelector('.empty-state').append(retry)}
@@ -266,9 +293,9 @@
     overlay.addEventListener('click',e=>{if(e.target===overlay)closeDialog()});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeDialog()});
     search.addEventListener('input',render);
-    function setFieldError(id,message){const input=document.getElementById(id);input.setAttribute('aria-invalid',message?'true':'false');document.getElementById(id==='product-name'?'name-error':'price-error').textContent=message}
-    function clearFieldErrors(){setFieldError('product-name','');setFieldError('product-price','')}
-    ['product-name','product-price'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{setFieldError(id,'');notice(formMessage,'')}));
+    function setFieldError(id,message){const input=document.getElementById(id);input.setAttribute('aria-invalid',message?'true':'false');document.getElementById(id==='product-name'?'name-error':id==='product-price'?'price-error':'quantity-error').textContent=message}
+    function clearFieldErrors(){setFieldError('product-name','');setFieldError('product-price','');setFieldError('product-quantity','')}
+    ['product-name','product-price','product-quantity'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{setFieldError(id,'');notice(formMessage,'')}));
     function parsePrice(raw){
       const value=raw.trim().replace(/^R\$\s*/i,'').replace(/\s/g,'');
       let normalized;
@@ -283,15 +310,18 @@
       e.preventDefault();
       const name=document.getElementById('product-name').value.trim();
       const price=parsePrice(document.getElementById('product-price').value);
+      const quantityRaw=document.getElementById('product-quantity').value.trim(),quantity=Number(quantityRaw);
+      const validQuantity=quantityRaw!==''&&Number.isInteger(quantity)&&quantity>=0&&quantity<=999999;
       clearFieldErrors();
       if(!name)setFieldError('product-name','Informe o nome do produto.');
       if(!Number.isFinite(price))setFieldError('product-price','Informe um preço válido maior que zero, com até duas casas decimais.');
-      if(!name||!Number.isFinite(price)){notice(formMessage,'Corrija os campos indicados para continuar.');document.getElementById(!name?'product-name':'product-price').focus();return}
+      if(!validQuantity)setFieldError('product-quantity','Informe um número inteiro entre 0 e 999999.');
+      if(!name||!Number.isFinite(price)||!validQuantity){notice(formMessage,'Corrija os campos indicados para continuar.');document.getElementById(!name?'product-name':!Number.isFinite(price)?'product-price':'product-quantity').focus();return}
       notice(formMessage,'');
       if(!ready){notice(formMessage,'Aguarde o catálogo carregar antes de cadastrar.');return}
       if(backendRecords.length>=999){notice(formMessage,'O catálogo chegou ao limite de 999 produtos.');return}
       const button=e.submitter||document.getElementById('save-product');button.disabled=true;button.textContent='Cadastrando...';
-      const record={name,price,created_at:new Date().toISOString()};
+      const record={name,price,quantity,created_at:new Date().toISOString()};
       try{
         const result=await window.dataSdk.create(record);
         if(!result.isOk){notice(formMessage,'Não foi possível confirmar o cadastro. Confira o catálogo antes de tentar novamente.');return}
@@ -308,6 +338,22 @@
         document.getElementById('catalogo').scrollIntoView({behavior:'smooth',block:'start'});
       }catch(err){notice(formMessage,'Não foi possível confirmar o cadastro. Confira o catálogo antes de tentar novamente.')}
       finally{button.disabled=false;button.innerHTML='Confirmar cadastro <i data-lucide="arrow-right"></i>';icons()}
+    });
+    const stockOverlay=document.getElementById('stock-overlay'),stockForm=document.getElementById('stock-form');
+    let stockId=null,stockTrigger=null;
+    function closeStock(){stockOverlay.classList.remove('open');stockOverlay.setAttribute('aria-hidden','true');stockId=null;if(stockTrigger?.isConnected)stockTrigger.focus()}
+    function openStock(id,trigger){const record=backendRecords.find(r=>r.__backendId===id);if(!record)return;stockId=id;stockTrigger=trigger;document.getElementById('stock-product').textContent=record.name;document.getElementById('stock-quantity').value=Number.isInteger(record.quantity)?record.quantity:0;document.getElementById('stock-error').textContent='';notice(document.getElementById('stock-message'),'');stockOverlay.classList.add('open');stockOverlay.setAttribute('aria-hidden','false');document.getElementById('stock-quantity').focus()}
+    document.getElementById('stock-close').addEventListener('click',closeStock);
+    document.getElementById('stock-cancel').addEventListener('click',closeStock);
+    stockOverlay.addEventListener('click',e=>{if(e.target===stockOverlay)closeStock()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stockOverlay.classList.contains('open'))closeStock()});
+    document.getElementById('stock-quantity').addEventListener('input',()=>{document.getElementById('stock-error').textContent='';notice(document.getElementById('stock-message'),'')});
+    stockForm.addEventListener('submit',async e=>{
+      e.preventDefault();const raw=document.getElementById('stock-quantity').value.trim(),quantity=Number(raw);
+      if(raw===''||!Number.isInteger(quantity)||quantity<0||quantity>999999){document.getElementById('stock-error').textContent='Informe um número inteiro entre 0 e 999999.';document.getElementById('stock-quantity').focus();return}
+      const record=backendRecords.find(r=>r.__backendId===stockId);if(!ready||!record){notice(document.getElementById('stock-message'),'Produto indisponível. Atualize o catálogo e tente novamente.');return}
+      const button=e.submitter||document.getElementById('stock-save');button.disabled=true;button.textContent='Salvando...';
+      try{const result=await window.dataSdk.update({...record,quantity});if(!result.isOk){notice(document.getElementById('stock-message'),'Não foi possível confirmar a atualização. Confira o catálogo antes de tentar novamente.');return}const name=record.name;closeStock();notice(catalogMessage,`Quantidade de ${name} atualizada com sucesso.`,true)}catch(err){notice(document.getElementById('stock-message'),'Não foi possível confirmar a atualização. Confira o catálogo antes de tentar novamente.')}finally{button.disabled=false;button.textContent='Salvar quantidade'}
     });
     icons();initialize();
   </script>
